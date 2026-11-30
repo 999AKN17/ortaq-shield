@@ -1,0 +1,256 @@
+<title>ORTAQ Shield Пилот</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap">
+<style>
+/* Layout: one narrow column like a phone chat; each test message is a chat bubble with two answer buttons under it */
+:root{
+  --bg:#eef3f6; --surface:#ffffff; --bubble:#e3ecf1; --fg:#11212b; --mut:#5a6d78; --line:#d3dee5;
+  --accent:#0e8f86; --accent-fg:#ffffff; --scam:#c2412d; --safe:#1f7a46; --warn:#9a6a00;
+  --display:"Unbounded","Segoe UI",system-ui,sans-serif; --body:"Golos Text","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c1519; --surface:#132026; --bubble:#1b2c34; --fg:#e4eef2; --mut:#93a8b2; --line:#263a43;
+  --accent:#2cc2b5; --accent-fg:#04201d; --scam:#f07a63; --safe:#5fd08f; --warn:#e3b341; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1519; --surface:#132026; --bubble:#1b2c34; --fg:#e4eef2; --mut:#93a8b2; --line:#263a43;
+  --accent:#2cc2b5; --accent-fg:#04201d; --scam:#f07a63; --safe:#5fd08f; --warn:#e3b341; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--body)}
+.wrap{max-width:560px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+h1,h2{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:1.45rem;line-height:1.2}
+h2{font-size:1.1rem;line-height:1.25}
+p{margin:0}
+.mut{color:var(--mut)}
+.eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.progress{height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mut);font-variant-numeric:tabular-nums}
+.chat{display:flex;flex-direction:column;gap:6px}
+.from{font-size:.8rem;color:var(--mut);font-weight:600}
+.bubble{background:var(--bubble);border-radius:4px 16px 16px 16px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:12px 14px;font-weight:600}
+button:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+button.scam{border-color:var(--scam);color:var(--scam)}
+button.safe{border-color:var(--safe);color:var(--safe)}
+button:disabled{opacity:.5;cursor:default}
+select{font:inherit;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+label{font-size:.85rem;color:var(--mut);display:flex;flex-direction:column;gap:6px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.scale button.on,.yn button.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ul.signs{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.score div{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.score b{font-family:var(--display);font-size:1.8rem;font-variant-numeric:tabular-nums}
+.review{display:flex;flex-direction:column;gap:10px}
+.item{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:4px;font-size:.92rem}
+.tag{font-size:.78rem;font-weight:700}
+.tag.bad{color:var(--scam)} .tag.ok{color:var(--safe)}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:1.05rem;background:var(--bubble);padding:8px 12px;border-radius:10px;align-self:flex-start}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+.tablebox{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){.progress i{transition:none}}
+</style>
+
+<div class="wrap" id="app">
+  <section class="panel" id="v-intro">
+    <span class="eyebrow">Пилот ORTAQ Shield · 5 минут</span>
+    <h1>Отличите мошенника от обычного сообщения</h1>
+    <p>Вы увидите 8 сообщений и решите, какие из них мошеннические. Потом короткая памятка и ещё 8 сообщений. Так мы узнаем, помогает ли памятка из приложения.</p>
+    <p class="mut">Тест анонимный: мы не спрашиваем имя, телефон и почту.</p>
+    <label for="course">Ваш курс
+      <select id="course">
+        <option value="">Не указывать</option>
+        <option value="1">1 курс</option><option value="2">2 курс</option>
+        <option value="3">3 курс</option><option value="4">4 курс</option>
+        <option value="m">Магистратура</option><option value="x">Другое</option>
+      </select>
+    </label>
+    <button class="primary" id="startBtn">Начать</button>
+  </section>
+
+  <section class="panel" id="v-quiz" hidden>
+    <div class="meta"><span id="qPart"></span><span id="qNum"></span></div>
+    <div class="progress"><i id="qBar"></i></div>
+    <div class="chat"><span class="from" id="qFrom"></span><div class="bubble" id="qText"></div></div>
+    <p class="mut">Как думаете, это мошенничество?</p>
+    <div class="choices"><button class="scam" id="ansScam">Мошенничество</button><button class="safe" id="ansSafe">Безопасно</button></div>
+  </section>
+
+  <section class="panel" id="v-learn" hidden>
+    <span class="eyebrow">Памятка Scam Radar</span>
+    <h2>7 признаков мошенничества</h2>
+    <ul class="signs">
+      <li>Просят код из SMS, пароль, PIN или CVV. Банк и eGov никогда их не спрашивают.</li>
+      <li>Торопят и пугают: «срочно», «карта будет заблокирована», «на вас оформляют кредит».</li>
+      <li>Сами звонят от имени банка, полиции или госоргана. Положите трубку и перезвоните по номеру с карты или с официального сайта.</li>
+      <li>Ссылка ведёт не на официальный сайт: чужой домен вместо .kz, лишние слова в адресе или сокращённая ссылка.</li>
+      <li>Просят заплатить вперёд: взнос за работу, доставку приза, «комиссию» за перевод.</li>
+      <li>Просят установить программу (AnyDesk, файл .apk) или переслать код «для голосования».</li>
+      <li>Предлагают лёгкие деньги: «сдай карту в аренду», «лайки за 5000 в день». Так вербуют дропперов: через вашу карту прогоняют украденные деньги.</li>
+    </ul>
+    <p class="mut">Друг или родственник пишет с нового номера и просит деньги? Позвоните ему на старый номер.</p>
+    <button class="primary" id="part2Btn">Перейти ко второй части</button>
+  </section>
+
+  <section class="panel" id="v-survey" hidden>
+    <h2>Два коротких вопроса</h2>
+    <p>Насколько полезным было бы такое приложение для студентов?</p>
+    <div class="scale" id="useful"></div>
+    <p class="mut" style="font-size:.85rem">1 — бесполезно, 5 — очень полезно</p>
+    <p>Сталкивались ли вы или ваши друзья с мошенниками за последний год?</p>
+    <div class="yn" id="met"><button data-v="yes">Да</button><button data-v="no">Нет</button></div>
+    <button class="primary" id="finishBtn" disabled>Показать результат</button>
+  </section>
+
+  <section class="panel" id="v-result" hidden>
+    <span class="eyebrow">Ваш результат</span>
+    <div class="score">
+      <div><span class="mut">До памятки</span><b id="rBefore"></b></div>
+      <div><span class="mut">После памятки</span><b id="rAfter"></b></div>
+    </div>
+    <p id="rNote"></p>
+    <p class="mut" id="rSave"></p>
+    <div class="code" id="rCode"></div>
+  </section>
+
+  <section class="panel" id="v-review" hidden>
+    <h2>Разбор ошибок</h2>
+    <div class="review" id="reviewList"></div>
+  </section>
+
+  <section class="panel" id="v-stats" hidden>
+    <span class="eyebrow">Итоги пилота</span>
+    <h2>Результаты участников</h2>
+    <div id="statsBody"><p class="mut">Загружаю…</p></div>
+  </section>
+</div>
+
+<script>
+"use strict";
+// s: 1 = мошенничество, 0 = безопасно. Части сопоставимы: в каждой 5 мошеннических и 3 обычных.
+const PART_A = [
+ {id:"a1",s:1,from:"+7 747 *** 12 90",text:"Здравствуйте, это служба безопасности Kaspi. По вашей карте подозрительная операция. Для отмены продиктуйте код из SMS.",why:"Банк никогда не просит код из SMS. Звонок от «службы безопасности» и срочность — классическая схема."},
+ {id:"a2",s:0,from:"Староста группы",text:"Пара по физике переносится на 14:00, аудитория 214.",why:"Обычное сообщение: ничего не просят, нет ссылок и денег."},
+ {id:"a3",s:1,from:"Telegram-канал «Работа для студентов»",text:"Подработка! Ставь лайки на товары, 5000 тг в день. Пиши @rabota_like, нужен только взнос 2000 тг за доступ.",why:"Лёгкий заработок плюс взнос вперёд. Деньги заберут, работы не будет."},
+ {id:"a4",s:1,from:"Айгерим (одногруппница)",text:"Привет! Проголосуй за мою сестру в конкурсе, пожалуйста) Там придёт код, скинь мне его.",why:"Код из SMS — это вход в ваш WhatsApp или Telegram. Аккаунт друга, скорее всего, уже угнали."},
+ {id:"a5",s:0,from:"Интернет-магазин",text:"Ваш заказ №48213 доставлен в постамат на Байтурсынова. Код получения в приложении магазина.",why:"Код никому не нужно пересылать, ссылки нет. Это обычное уведомление."},
+ {id:"a6",s:1,from:"Незнакомый номер",text:"Сдай свою карту в аренду на месяц — 30 000 тг. Ничего делать не надо, просто никому не говори.",why:"Так вербуют дропперов. Через вашу карту прогонят украденные деньги, а отвечать придётся вам."},
+ {id:"a7",s:1,from:"eGov",text:"Ваш аккаунт eGov будет заблокирован. Обновите ЭЦП по ссылке: egov-kz.online/update",why:"Адрес не egov.kz, а похожий домен .online. Плюс угроза блокировкой."},
+ {id:"a8",s:0,from:"Мама",text:"Купи хлеба по дороге домой и позвони, когда освободишься.",why:"Обычное сообщение от знакомого человека, ничего подозрительного."}
+];
+const PART_B = [
+ {id:"b1",s:1,from:"Новый номер",text:"Это Ерлан, старый телефон потерял. Срочно нужна помощь, переведи 15 000 до вечера, завтра верну.",why:"Новый номер, срочность и просьба о деньгах. Перезвоните на старый номер."},
+ {id:"b2",s:0,from:"Университет",text:"Стипендия за ноябрь зачислена на карту. Подробности в личном кабинете студента.",why:"Ничего не просят, нет ссылки. Обычное уведомление."},
+ {id:"b3",s:1,from:"Покупатель с OLX",text:"Здравствуйте! Вы продаёте куртку? Я уже оплатил, получите деньги по ссылке olx-pay.site/kz — там введите данные карты.",why:"Чтобы получить деньги, данные карты не нужны. Ссылка ведёт на поддельный сайт."},
+ {id:"b4",s:1,from:"«Сотрудник банка»",text:"На ваше имя сейчас оформляют кредит. Чтобы отменить, установите AnyDesk, мы всё сделаем за вас.",why:"AnyDesk даёт полный доступ к телефону. Банк никогда так не делает."},
+ {id:"b5",s:0,from:"Библиотека",text:"Срок возврата книги «Физика, т. 2» истекает 5 декабря. Продлить можно на абонементе.",why:"Ничего не просят, предлагают прийти лично. Безопасно."},
+ {id:"b6",s:1,from:"Розыгрыш",text:"Вы выиграли iPhone 17! Оплатите только доставку 3 900 тг по ссылке bit.ly/prize-kz",why:"«Выигрыш», за который надо заплатить, и сокращённая ссылка."},
+ {id:"b7",s:1,from:"«Министерство»",text:"Скачай приложение для получения гранта: grant2026.apk",why:"Файл .apk со стороны — это вирус, который читает ваши SMS и банковские коды."},
+ {id:"b8",s:0,from:"Соседка по комнате",text:"Ключи оставила у вахтёра, заберёшь после пар?",why:"Обычное бытовое сообщение."}
+];
+const $ = id => document.getElementById(id);
+const VIEWS = ["intro","quiz","learn","survey","result","review","stats"];
+function show(...ids){ VIEWS.forEach(v => { $("v-" + v).hidden = !ids.includes(v); }); window.scrollTo(0, 0); }
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+const st = {part:"A", list:[], i:0, answers:{}, useful:0, met:"", course:""};
+
+function startPart(p){
+  st.part = p; st.list = shuffle(p === "A" ? PART_A : PART_B); st.i = 0;
+  show("quiz"); renderQ();
+}
+function renderQ(){
+  const q = st.list[st.i];
+  $("qPart").textContent = st.part === "A" ? "Часть 1 из 2" : "Часть 2 из 2";
+  $("qNum").textContent = (st.i + 1) + " / " + st.list.length;
+  $("qBar").style.width = (st.i / st.list.length * 100) + "%";
+  $("qFrom").textContent = q.from;
+  $("qText").textContent = q.text;
+}
+function answer(v){
+  const q = st.list[st.i];
+  st.answers[q.id] = v;
+  st.i++;
+  if (st.i < st.list.length) return renderQ();
+  if (st.part === "A") show("learn"); else show("survey");
+}
+function score(list){ return list.reduce((n, q) => n + (st.answers[q.id] === q.s ? 1 : 0), 0); }
+
+$("startBtn").onclick = () => { st.course = $("course").value; startPart("A"); };
+$("ansScam").onclick = () => answer(1);
+$("ansSafe").onclick = () => answer(0);
+$("part2Btn").onclick = () => startPart("B");
+
+const scale = $("useful");
+for (let n = 1; n <= 5; n++){ const b = document.createElement("button"); b.textContent = n; b.dataset.v = n; scale.appendChild(b); }
+function checkSurvey(){ $("finishBtn").disabled = !(st.useful && st.met); }
+scale.onclick = e => { const b = e.target.closest("button"); if (!b) return; st.useful = +b.dataset.v; scale.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); checkSurvey(); };
+$("met").onclick = e => { const b = e.target.closest("button"); if (!b) return; st.met = b.dataset.v; $("met").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); checkSurvey(); };
+
+$("finishBtn").onclick = async () => {
+  const before = score(PART_A), after = score(PART_B);
+  $("rBefore").textContent = before + " / 8";
+  $("rAfter").textContent = after + " / 8";
+  $("rNote").textContent = after > before ? "После памятки вы распознали больше сообщений. Отлично!"
+    : after === before ? "Результат не изменился. Загляните в разбор ниже."
+    : "Во второй части ошибок больше. Посмотрите разбор ниже, там объяснено каждое сообщение.";
+  $("rCode").textContent = "Код результата: " + before + "-" + after + "-" + st.useful + (st.met === "yes" ? "Д" : "Н");
+  const list = $("reviewList"); list.replaceChildren();
+  PART_A.concat(PART_B).forEach(q => {
+    const ok = st.answers[q.id] === q.s;
+    const it = document.createElement("div"); it.className = "item";
+    const tag = document.createElement("span"); tag.className = "tag " + (ok ? "ok" : "bad");
+    tag.textContent = (ok ? "Верно" : "Ошибка") + " · " + (q.s ? "это мошенничество" : "это безопасно");
+    const tx = document.createElement("span"); tx.textContent = "«" + q.text + "»";
+    const why = document.createElement("span"); why.className = "mut"; why.textContent = q.why;
+    it.append(tag, tx, why); list.appendChild(it);
+  });
+  show("result", "review");
+  const payload = {course: st.course, before, after, useful: st.useful, met: st.met, answers: st.answers};
+  $("rSave").textContent = "";
+  try {
+    const r = await fetch("api/pilot", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(payload)});
+    if (!r.ok) throw new Error(r.status);
+    $("rSave").textContent = "Результат сохранён анонимно. Спасибо за участие!";
+  } catch(e){
+    $("rSave").textContent = "Сделайте скриншот этого экрана и отправьте организатору пилота. Спасибо за участие!";
+  }
+};
+
+/* ---------- Итоги (адрес с #stats, работает при запуске через server.py) ---------- */
+async function loadStats(){
+  show("stats");
+  const box = $("statsBody");
+  let d;
+  try { const r = await fetch("api/pilot/stats"); if (!r.ok) throw 0; d = await r.json(); }
+  catch(e){ box.replaceChildren(p("Итоги собираются только на сервере (server.py). Здесь их нет: соберите скриншоты с кодами результатов.")); return; }
+  if (!d.n){ box.replaceChildren(p("Пока никто не прошёл тест.")); return; }
+  const rows = [
+    ["Участников", d.n],
+    ["Средний балл до памятки", d.before_avg + " / 8"],
+    ["Средний балл после памятки", d.after_avg + " / 8"],
+    ["Улучшили результат", d.improved_pct + "%"],
+    ["Полезность приложения (1–5)", d.useful_avg],
+    ["Сталкивались с мошенниками", d.met_pct + "%"]
+  ];
+  const items = Object.entries(d.items).map(([id, pct]) => { const q = PART_A.concat(PART_B).find(x => x.id === id); return [q ? q.text.slice(0, 60) + "…" : id, pct + "%"]; });
+  box.replaceChildren(table(rows), h("Верных ответов по каждому сообщению"), table(items));
+}
+function p(t){ const e = document.createElement("p"); e.className = "mut"; e.textContent = t; return e; }
+function h(t){ const e = document.createElement("h2"); e.textContent = t; e.style.marginTop = "12px"; return e; }
+function table(rows){
+  const box = document.createElement("div"); box.className = "tablebox";
+  const t = document.createElement("table");
+  rows.forEach(([a, b]) => { const tr = document.createElement("tr"); const x = document.createElement("td"); x.textContent = a; const y = document.createElement("td"); y.textContent = String(b); tr.append(x, y); t.appendChild(tr); });
+  box.appendChild(t); return box;
+}
+if (location.hash === "#stats") loadStats();
+window.addEventListener("hashchange", () => { if (location.hash === "#stats") loadStats(); else show("intro"); });
+</script>
