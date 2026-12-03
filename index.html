@@ -273,6 +273,9 @@ footer.foot{text-align:center;color:var(--mut);font-size:.85rem;margin-top:22px}
 .subtabs button{min-height:44px;background:transparent;border:0;color:var(--mut);border-radius:9px;font:600 .88rem var(--font-b);cursor:pointer;padding:6px 4px;line-height:1.15;transition:background-color var(--t-base) var(--ease-out),color var(--t-base) var(--ease-out)}
 .subtabs button.on{background:var(--card);color:var(--primary);box-shadow:var(--shadow)}
 @media (max-width:560px){.subtabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.subtabs.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.subtabs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pubstats .kpis{margin:0}
 .upanel{display:none}
 .upanel.on{display:block;animation:enter var(--t-enter) var(--ease-out) both}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:.84rem;color:var(--mut)}
@@ -340,10 +343,10 @@ table.grid td.n,table.grid th.n{text-align:right}
   <nav class="tabs" id="tabs">
     <button data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="tabHome"></span></button>
     <button data-t="radar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span data-i18n="tabRadar"></span></button>
+    <button data-t="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span data-i18n="tabLearn"></span></button>
     <button data-t="pilot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 12 2 2 4-4"/><path d="M9 7h6"/></svg><span data-i18n="tabPilot"></span></button>
-    <button data-t="law"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M7 21h10"/><path d="M5 7h14"/><path d="m5 7-3 7a4 4 0 0 0 6 0z"/><path d="m19 7-3 7a4 4 0 0 0 6 0z"/></svg><span data-i18n="tabLaw"></span></button>
-    <button data-t="campus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="tabCampus"></span></button>
     <button data-t="uni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><span data-i18n="tabUni"></span></button>
+    <button data-t="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="tabTools"></span></button>
   </nav>
 
   <b id="aiStatus" hidden></b>
@@ -355,7 +358,7 @@ table.grid td.n,table.grid th.n{text-align:right}
         <div>
           <h2 data-i18n="heroTitle"></h2>
           <p data-i18n="heroLead"></p>
-          <div class="hero-cta"><button class="btn gold" id="heroStart" data-i18n="heroStart"></button><button class="btn ghost" id="heroCheck" data-i18n="heroCheck"></button></div>
+          <div class="hero-cta"><button class="btn gold" id="heroCheck" data-i18n="heroCheck"></button><button class="btn ghost" id="heroStart" data-i18n="heroStart"></button></div>
         </div>
         <div class="demo" aria-hidden="true">
           <span class="pfrom">+7 747 *** 12 90</span>
@@ -366,15 +369,52 @@ table.grid td.n,table.grid th.n{text-align:right}
       </div>
     </div>
     <div class="card">
+      <h2 data-i18n="qcTitle"></h2>
+      <p class="hint" data-i18n="qcHint"></p>
+      <textarea id="homeText" maxlength="4000" style="min-height:90px" data-i18n-ph="radarPh"></textarea>
+      <button class="btn" id="homeCheck" data-i18n="check"></button>
+    </div>
+    <div class="grid3 stag" id="pillars"></div>
+    <p class="hint" style="margin:-4px 0 14px"><span data-i18n="toolsNote"></span> <button class="linkbtn" id="homeTools" data-i18n="toolsOpen"></button></p>
+    <div class="card">
       <h2 data-i18n="probTitle"></h2>
       <p style="margin:6px 0 0" data-i18n="probText"></p>
       <ul class="ticks" id="probList"></ul>
     </div>
-    <div class="grid3 stag" id="pillars"></div>
     <div class="card">
       <h2 data-i18n="howTitle"></h2>
       <ol class="num" id="howList"></ol>
       <button class="btn" id="howStart" data-i18n="heroStart"></button>
+    </div>
+    <div class="card">
+      <h2 data-i18n="pubTitle"></h2>
+      <div class="pubstats" id="pubHome"></div>
+    </div>
+  </section>
+
+  <!-- ОБУЧЕНИЕ: признаки, памятки, что делать -->
+  <section id="s-learn">
+    <div class="card">
+      <h2 data-i18n="learnTitle"></h2>
+      <p class="hint" data-i18n="learnLead"></p>
+      <h3 data-i18n="signsTitle"></h3>
+      <ol class="num" id="signsList"></ol>
+      <p class="hint" style="margin:8px 0 0" data-i18n="signsTip"></p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="memoTitle"></h2>
+      <div id="memoList"></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="lsTitle"></h2>
+      <ol class="num" id="learnLs"></ol>
+      <p class="hint" style="margin:8px 0 0"><button class="linkbtn" id="learnLaw" data-i18n="learnLaw"></button></p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="learnNext"></h2>
+      <div class="hero-cta"><button class="btn" id="learnTrain" data-i18n="heroStart"></button><button class="btn sec" id="learnRadar" data-i18n="heroCheck"></button></div>
+      <h3 style="margin-top:16px" data-i18n="pubTitle"></h3>
+      <div class="pubstats" id="pubLearn"></div>
     </div>
   </section>
 
@@ -402,8 +442,13 @@ table.grid td.n,table.grid th.n{text-align:right}
     </div>
   </section>
 
-  <!-- LAW -->
-  <section id="s-law">
+  <!-- ДОПОЛНИТЕЛЬНЫЕ ИНСТРУМЕНТЫ: AI-юрист и Safe Campus -->
+  <section id="s-tools">
+    <p class="hint" data-i18n="toolsLead"></p>
+    <nav class="subtabs two" id="toolNav">
+      <button data-u="law" data-i18n="tabLaw"></button><button data-u="campus" data-i18n="tabCampus"></button>
+    </nav>
+    <div class="upanel" id="u-law">
     <div class="card">
       <h2 data-i18n="lawTitle"></h2>
       <p class="hint" data-i18n="lawHint"></p>
@@ -444,6 +489,40 @@ table.grid td.n,table.grid th.n{text-align:right}
       <button class="btn" id="docBtn" data-i18n="gen"></button>
       <textarea id="docOut" class="hidden" style="min-height:260px;margin-top:12px" readonly></textarea>
       <button class="btn sec hidden" id="copyBtn" data-i18n="copy"></button>
+    </div>
+    </div>
+
+    <!-- Safe Campus: карта + обращение + статус -->
+    <div class="upanel" id="u-campus">
+      <div class="card">
+        <h2 data-i18n="campusTitle"></h2>
+        <p class="hint" data-i18n="campusHint"></p>
+        <div class="mapbox">
+          <svg class="map" id="map" viewBox="0 0 790 335" xmlns="http://www.w3.org/2000/svg" role="img">
+            <image href="map.png" x="0" y="0" width="790" height="335" preserveAspectRatio="none"/>
+            <g id="pins"></g>
+            <circle id="sel" r="9" fill="none" stroke="#0ea5a0" stroke-width="3" class="hidden"/>
+          </svg>
+        </div>
+        <div class="legend" id="mapLegend"></div>
+        <p class="hint" id="mapHint" style="margin:8px 0 0"></p>
+        <div class="row">
+          <div><label for="rCat" data-i18n="cat"></label><select id="rCat"></select></div>
+          <div><label for="rLoc" data-i18n="loc"></label><select id="rLoc"></select></div>
+        </div>
+        <label for="rDesc" data-i18n="desc"></label>
+        <textarea id="rDesc" maxlength="500" style="min-height:90px" data-i18n-ph="descPh"></textarea>
+        <button class="btn" id="addBtn" data-i18n="send"></button>
+        <div class="sent hidden" id="rSent"></div>
+      </div>
+      <div class="card">
+        <h2 data-i18n="myTitle"></h2>
+        <div id="myList"></div>
+        <button class="btn sec" id="myRefresh" data-i18n="refresh"></button>
+        <label for="codeIn" data-i18n="checkCode"></label>
+        <div class="inline"><input id="codeIn" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" data-i18n-ph="codePh"><button class="btn sec" id="codeBtn" data-i18n="checkCode"></button></div>
+        <p class="hint" id="codeOut" style="margin:8px 0 0"></p>
+      </div>
     </div>
   </section>
 
@@ -542,42 +621,9 @@ table.grid td.n,table.grid th.n{text-align:right}
 
   <!-- SAFE UNIVERSITY -->
   <section id="s-uni">
-    <nav class="subtabs" id="uniNav">
-      <button data-u="student" data-i18n="uStudent"></button><button data-u="campus" data-i18n="uCampus"></button><button data-u="curator" data-i18n="uCurator"></button><button data-u="cabinet" data-i18n="uCabinet"></button>
+    <nav class="subtabs three" id="uniNav">
+      <button data-u="student" data-i18n="uStudent"></button><button data-u="curator" data-i18n="uCurator"></button><button data-u="cabinet" data-i18n="uCabinet"></button>
     </nav>
-
-    <!-- Safe Campus: карта + обращение + статус -->
-    <div class="upanel" id="u-campus">
-      <div class="card">
-        <h2 data-i18n="campusTitle"></h2>
-        <p class="hint" data-i18n="campusHint"></p>
-        <div class="mapbox">
-          <svg class="map" id="map" viewBox="0 0 790 335" xmlns="http://www.w3.org/2000/svg" role="img">
-            <image href="map.png" x="0" y="0" width="790" height="335" preserveAspectRatio="none"/>
-            <g id="pins"></g>
-            <circle id="sel" r="9" fill="none" stroke="#0ea5a0" stroke-width="3" class="hidden"/>
-          </svg>
-        </div>
-        <div class="legend" id="mapLegend"></div>
-        <p class="hint" id="mapHint" style="margin:8px 0 0"></p>
-        <div class="row">
-          <div><label for="rCat" data-i18n="cat"></label><select id="rCat"></select></div>
-          <div><label for="rLoc" data-i18n="loc"></label><select id="rLoc"></select></div>
-        </div>
-        <label for="rDesc" data-i18n="desc"></label>
-        <textarea id="rDesc" maxlength="500" style="min-height:90px" data-i18n-ph="descPh"></textarea>
-        <button class="btn" id="addBtn" data-i18n="send"></button>
-        <div class="sent hidden" id="rSent"></div>
-      </div>
-      <div class="card">
-        <h2 data-i18n="myTitle"></h2>
-        <div id="myList"></div>
-        <button class="btn sec" id="myRefresh" data-i18n="refresh"></button>
-        <label for="codeIn" data-i18n="checkCode"></label>
-        <div class="inline"><input id="codeIn" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" data-i18n-ph="codePh"><button class="btn sec" id="codeBtn" data-i18n="checkCode"></button></div>
-        <p class="hint" id="codeOut" style="margin:8px 0 0"></p>
-      </div>
-    </div>
 
     <!-- Кабинет куратора -->
     <div class="upanel" id="u-curator">
@@ -652,9 +698,7 @@ table.grid td.n,table.grid th.n{text-align:right}
     <div class="upanel" id="u-student">
     <div class="card">
       <h2 data-i18n="uniTitle"></h2>
-      <p class="hint" data-i18n="uniLead"></p>
-      <h3 data-i18n="memoTitle"></h3>
-      <div id="memoList"></div>
+      <p class="hint" style="margin:0" data-i18n="uniLead"></p>
     </div>
     <div class="card">
       <h2 data-i18n="qrTitle"></h2>
@@ -952,6 +996,55 @@ cH:"CERTIFICATE",cSub:"This is to certify that",cAnon:"Program participant",cBod
 priv:["You can take the quiz without a name, phone, email or IIN. University, year and group code are optional.","We store quiz answers, scores, the date and the chosen university, year and group. We do not write IP addresses to results or reports.","The host (Render) technically receives the IP address of every request and may keep it in its logs. Our server keeps IPs in memory for up to 10 minutes only, to limit request rates. That is why we do not call reports fully anonymous.","Safe Campus reports travel over HTTPS and are visible only in the university workspace after password sign-in. The author gets a code to check the status. Do not put names or phone numbers in the description.","Curators and the administration see aggregated figures only. A curator sees group results once at least 3 people have taken the quiz.","Scam Radar checks text on your device. Text goes to the AI server only when you press “Deep AI analysis” or ask the AI Lawyer; the server does not store it.","The certificate and the document generator run in the browser: names are not sent anywhere.","On free hosting, server data is erased on restart. A pilot rollout needs a permanent database.","Personal data rules: Law of Kazakhstan “On Personal Data and Their Protection” No. 94-V (adilet.zan.kz)."]}
 };
 Object.keys(T3).forEach(l => Object.assign(T[l], T3[l]));
+/* T4: структура платформы цифровой безопасности (Scam Radar в центре, Обучение, дополнительные инструменты). */
+const T4 = {
+ru:{tabLearn:"Обучение",tabTools:"Инструменты",
+heroLead:"ORTAQ Shield — платформа цифровой безопасности для студентов Казахстана. Scam Radar за секунду проверяет подозрительное сообщение, раздел «Обучение» учит видеть признаки обмана, а тренажёр показывает, насколько выросли ваши знания.",
+heroStart:"Пройти тренажёр",
+qcTitle:"Проверьте подозрительное сообщение",qcHint:"Вставьте текст SMS, письма или сообщения в мессенджере. Проверка идёт прямо на устройстве, текст никуда не отправляется.",
+pillars:[["radar","Scam Radar","Главный инструмент: оценка риска 0–100 и список признаков мошенничества в сообщении."],["learn","Обучение","7 признаков мошенничества, памятки по защите данных и что делать, если вас обманули."],["pilot","Тренажёр","16 реальных схем: тест до и после памятки, разбор ошибок и сертификат."]],
+toolsNote:"Дополнительно: AI-юрист и Safe Campus.",toolsOpen:"Открыть инструменты →",
+toolsLead:"Дополнительные инструменты платформы: правовая помощь пострадавшим и обращения о проблемах кампуса.",
+howTitle:"Как проходит тренажёр",
+pubTitle:"Результаты обучения",pubNote:"Реальные результаты тренажёра на этом сервере, только суммарные цифры, без имён.",pubFew:"Пока тренажёр прошли {n} чел. Итоги покажем, когда участников будет не меньше 3.",pubOff:"Итоги собираются на сайте ortaq-shield.onrender.com. В этой версии данных нет.",
+learnTitle:"Обучение цифровой безопасности",learnLead:"Короткий курс: прочитайте признаки и памятки, затем проверьте себя в тренажёре.",
+signsTitle:"7 признаков мошенничества",
+signs7:["Просят код из SMS, пароль, PIN или CVV. Банк и eGov никогда их не спрашивают.","Торопят и пугают: «срочно», «карта будет заблокирована», «на вас оформляют кредит».","Сами звонят от имени банка, полиции или госоргана. Положите трубку и перезвоните по номеру с карты или с официального сайта.","Ссылка ведёт не на официальный сайт: чужой домен вместо .kz, лишние слова в адресе или сокращённая ссылка.","Просят заплатить вперёд: взнос за работу, доставку приза, «комиссию» за перевод.","Просят установить программу (AnyDesk, файл .apk) или переслать код «для голосования».","Предлагают лёгкие деньги: «сдай карту в аренду», «лайки за 5000 в день». Так вербуют дропперов: через вашу карту прогоняют украденные деньги."],
+signsTip:"Друг или родственник пишет с нового номера и просит деньги? Позвоните ему на старый номер.",
+learnLaw:"Права, официальные организации и заявления — в AI-юристе →",learnNext:"Проверьте себя",
+uStudent:"Внедрение",uniTitle:"Университет",uniLead:"Для вуза: QR-код для распространения, план внедрения, кабинет куратора и аналитика по реальным результатам."},
+kk:{tabLearn:"Оқу",tabTools:"Құралдар",
+heroLead:"ORTAQ Shield — Қазақстан студенттеріне арналған цифрлық қауіпсіздік платформасы. Scam Radar күдікті хабарламаны бір секундта тексереді, «Оқу» бөлімі алдау белгілерін тануға үйретеді, ал жаттықтырғыш біліміңіздің қаншалықты өскенін көрсетеді.",
+heroStart:"Жаттықтырғыштан өту",
+qcTitle:"Күдікті хабарламаны тексеріңіз",qcHint:"SMS, хат немесе мессенджердегі хабарлама мәтінін қойыңыз. Тексеру құрылғыңызда жүреді, мәтін ешқайда жіберілмейді.",
+pillars:[["radar","Scam Radar","Негізгі құрал: 0–100 тәуекел бағасы және хабарламадағы алаяқтық белгілерінің тізімі."],["learn","Оқу","Алаяқтықтың 7 белгісі, деректерді қорғау жаднамалары және алданып қалсаңыз не істеу керек."],["pilot","Жаттықтырғыш","16 нақты схема: жаднамаға дейін және кейін тест, қателерді талдау және сертификат."]],
+toolsNote:"Қосымша: AI-заңгер және Safe Campus.",toolsOpen:"Құралдарды ашу →",
+toolsLead:"Платформаның қосымша құралдары: зардап шеккендерге құқықтық көмек және кампус мәселелері туралы өтініштер.",
+howTitle:"Жаттықтырғыш қалай өтеді",
+pubTitle:"Оқу нәтижелері",pubNote:"Осы сервердегі жаттықтырғыштың нақты нәтижелері, тек жиынтық сандар, есімсіз.",pubFew:"Әзірге жаттықтырғыштан {n} адам өтті. Қатысушылар кемінде 3 болғанда қорытындыны көрсетеміз.",pubOff:"Қорытынды ortaq-shield.onrender.com сайтында жиналады. Бұл нұсқада деректер жоқ.",
+learnTitle:"Цифрлық қауіпсіздікті оқу",learnLead:"Қысқа курс: белгілер мен жаднамаларды оқып, содан кейін жаттықтырғышта өзіңізді тексеріңіз.",
+signsTitle:"Алаяқтықтың 7 белгісі",
+signs7:["SMS-кодты, құпия сөзді, PIN немесе CVV сұрайды. Банк пен eGov оларды ешқашан сұрамайды.","Асықтырады және қорқытады: «шұғыл», «карта блокталады», «сіздің атыңызға несие ресімделуде».","Банк, полиция немесе мемлекеттік орган атынан өздері қоңырау шалады. Тұтқаны қойып, картадағы немесе ресми сайттағы нөмірге қайта қоңырау шалыңыз.","Сілтеме ресми сайтқа апармайды: .kz орнына бөтен домен, мекенжайда артық сөздер немесе қысқартылған сілтеме.","Алдын ала төлеуді сұрайды: жұмысқа жарна, сыйлықты жеткізу, аударым үшін «комиссия».","Бағдарлама орнатуды (AnyDesk, .apk файлы) немесе «дауыс беру үшін» кодты жіберуді сұрайды.","Оңай ақша ұсынады: «картаңды жалға бер», «күніне 5000-ға лайк». Дропперлерді осылай тартады: сіздің картаңыз арқылы ұрланған ақша өткізіледі."],
+signsTip:"Досыңыз немесе туысыңыз жаңа нөмірден жазып, ақша сұрай ма? Оған ескі нөміріне қоңырау шалыңыз.",
+learnLaw:"Құқықтар, ресми ұйымдар және өтініштер — AI-заңгерде →",learnNext:"Өзіңізді тексеріңіз",
+uStudent:"Енгізу",uniTitle:"Университет",uniLead:"ЖОО үшін: таратуға арналған QR-код, енгізу жоспары, куратор кабинеті және нақты нәтижелер бойынша талдау."},
+en:{tabLearn:"Learn",tabTools:"Tools",
+heroLead:"ORTAQ Shield is a digital safety platform for students in Kazakhstan. Scam Radar checks a suspicious message in a second, the Learn section teaches you to spot the signs of fraud, and the trainer shows how much your knowledge has grown.",
+heroStart:"Take the trainer",
+qcTitle:"Check a suspicious message",qcHint:"Paste the text of an SMS, email or messenger chat. The check runs on your device; the text is not sent anywhere.",
+pillars:[["radar","Scam Radar","The core tool: a 0–100 risk score and the list of fraud signs found in the message."],["learn","Learn","7 signs of fraud, data protection guides and what to do if you have been scammed."],["pilot","Trainer","16 real schemes: a quiz before and after the guide, error review and a certificate."]],
+toolsNote:"Also available: AI Lawyer and Safe Campus.",toolsOpen:"Open tools →",
+toolsLead:"Additional platform tools: legal help for fraud victims and reports about campus problems.",
+howTitle:"How the trainer works",
+pubTitle:"Training results",pubNote:"Real trainer results on this server, aggregated figures only, no names.",pubFew:"{n} people have taken the trainer so far. Results appear once there are at least 3 participants.",pubOff:"Results are collected on ortaq-shield.onrender.com. This version has no data.",
+learnTitle:"Digital safety training",learnLead:"A short course: read the signs and guides, then test yourself in the trainer.",
+signsTitle:"7 signs of fraud",
+signs7:["They ask for an SMS code, password, PIN or CVV. Banks and eGov never ask for them.","They rush and scare you: “urgent”, “your card will be blocked”, “a loan is being taken out in your name”.","They call you claiming to be a bank, the police or a government agency. Hang up and call back using the number on your card or the official website.","The link does not lead to the official site: a foreign domain instead of .kz, extra words in the address or a shortened link.","They ask you to pay upfront: a job fee, prize delivery, a “commission” for a transfer.","They ask you to install an app (AnyDesk, an .apk file) or forward a code “to vote”.","They offer easy money: “rent out your card”, “5,000 tenge a day for likes”. This is how money mules are recruited: stolen money is passed through your card."],
+signsTip:"A friend or relative writes from a new number and asks for money? Call them on their old number.",
+learnLaw:"Rights, official organizations and complaint letters are in the AI Lawyer →",learnNext:"Test yourself",
+uStudent:"Rollout",uniTitle:"University",uniLead:"For universities: a QR code to share, a rollout plan, the curator workspace and analytics on real results."}
+};
+Object.keys(T4).forEach(l => Object.assign(T[l], T4[l]));
 let lang = "ru";
 const t = k => (T[lang] && T[lang][k] !== undefined) ? T[lang][k] : T.ru[k];
 const $ = id => document.getElementById(id);
@@ -981,6 +1074,7 @@ function applyLang(){
   renderStatic();
   renderMy(); renderGroups(); fillList("curSteps", t("curSteps"), s => el("li", "", s));
   if (cabData) renderCabinet();
+  renderPublic();
   if (pst.mode === "pilot" && !$("certOut").classList.contains("hidden")) makeCert();
 }
 function fillSelect(id, pairs){
@@ -994,6 +1088,8 @@ function fillList(id, items, make){ $(id).replaceChildren(...items.map(make)); }
 const ICONS = {
   radar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
   uni:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  learn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>',
+  pilot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 12 2 2 4-4"/><path d="M9 7h6"/></svg>',
   law:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M7 21h10"/><path d="M5 7h14"/><path d="m5 7-3 7a4 4 0 0 0 6 0z"/><path d="m19 7-3 7a4 4 0 0 0 6 0z"/></svg>'
 };
 function renderStatic(){
@@ -1006,6 +1102,8 @@ function renderStatic(){
   });
   fillList("howList", t("how"), s => el("li", "", s));
   fillList("lsList", t("ls"), s => el("li", "", s));
+  fillList("learnLs", t("ls"), s => el("li", "", s));
+  fillList("signsList", t("signs7"), s => el("li", "", s));
   fillList("rgList", t("rights"), ([h, d]) => { const r = el("div", "right"); r.append(el("b", "", h), el("span", "", d)); return r; });
   fillList("orgList", t("orgs"), ([n, h, d, url]) => {
     const r = el("div", "org"), box = el("div"), a = el("a", "", url.replace(/^https?:\/\/(www\.)?/, "").replace(/\?.*$/, ""));
@@ -1058,26 +1156,32 @@ function fillChips(id, items, onPick){
 }
 $("lang").onclick = e => { const b = e.target.closest("button"); if (b) { lang = b.dataset.l; applyLang(); } };
 $("tabs").onclick = e => { const b = e.target.closest("button"); if (!b) return; showTab(b.dataset.t); };
-/* Вкладки. Safe Campus, кабинеты куратора и вуза живут внутри раздела «Университет» (s-uni) как подвкладки. */
-const TABS = ["home", "radar", "pilot", "law", "campus", "uni", "curator", "cabinet"];
-const UNI_SUB = {campus: "campus", uni: "student", curator: "curator", cabinet: "cabinet"};
+/* Вкладки. Главное меню — цифровая безопасность: Главная, Scam Radar, Обучение, Тренажёр, Университет.
+   Дополнительные инструменты (s-tools): AI-юрист и Safe Campus. Куратор и кабинет вуза — подвкладки «Университета».
+   Хэш → [раздел, подвкладка]. Старые ссылки #law, #campus, #stats продолжают работать. */
+const SUBS = {uni: ["uni", "student"], curator: ["uni", "curator"], cabinet: ["uni", "cabinet"], tools: ["tools", "law"], law: ["tools", "law"], campus: ["tools", "campus"]};
+const TABS = ["home", "radar", "learn", "pilot"].concat(Object.keys(SUBS));
 function showTab(n, keepHash){
   if (n === "stats") n = "cabinet";
+  if (n === "privacy") n = "uni";
   if (!TABS.includes(n)) n = "home";
-  const sub = UNI_SUB[n], top = n === "campus" ? "campus" : sub ? "uni" : n;
+  const [top, sub] = SUBS[n] || [n, null];
   document.querySelectorAll("#tabs button").forEach(x => { x.classList.toggle("on", x.dataset.t === top); x.setAttribute("aria-current", x.dataset.t === top ? "page" : "false"); });
-  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === "s-" + (sub ? "uni" : n)));
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === "s-" + top));
   if (sub){
-    document.querySelectorAll("#uniNav button").forEach(b => b.classList.toggle("on", b.dataset.u === sub));
-    document.querySelectorAll(".upanel").forEach(p => p.classList.toggle("on", p.id === "u-" + sub));
+    const sec = $("s-" + top);
+    sec.querySelectorAll(".subtabs button").forEach(b => b.classList.toggle("on", b.dataset.u === sub));
+    sec.querySelectorAll(".upanel").forEach(p => p.classList.toggle("on", p.id === "u-" + sub));
     if (sub === "student") renderQR("qrBox", SITE);
     if (sub === "campus") renderCampus();
     if (sub === "cabinet") cabOpen();
   }
+  if (top === "home" || top === "learn") loadPublic();
   if (!keepHash && location.hash !== "#" + n){ try { history.replaceState(null, "", "#" + n); } catch(e){} }
   window.scrollTo(0, 0);
 }
 $("uniNav").onclick = e => { const b = e.target.closest("button"); if (b) showTab({student: "uni"}[b.dataset.u] || b.dataset.u); };
+$("toolNav").onclick = e => { const b = e.target.closest("button"); if (b) showTab(b.dataset.u); };
 function route(){
   const h = location.hash.slice(1), m = h.match(/^join-([A-Z0-9]{6})$/i);
   if (m){ showTab("pilot", true); pShow("pIntro"); $("pGroup").value = m[1].toUpperCase(); checkGroup(); return; }
@@ -1085,8 +1189,42 @@ function route(){
 }
 window.addEventListener("hashchange", route);
 $("heroStart").onclick = $("howStart").onclick = () => { showTab("pilot"); pShow("pIntro"); };
-$("heroCheck").onclick = () => showTab("radar");
+$("heroCheck").onclick = $("learnRadar").onclick = () => { showTab("radar"); $("scamText").focus(); };
+$("learnTrain").onclick = () => { showTab("pilot"); pShow("pIntro"); };
+$("learnLaw").onclick = () => showTab("law");
+$("homeTools").onclick = () => showTab("tools");
+/* Быстрая проверка с главной: тот же Scam Radar, текст проверяется на устройстве */
+$("homeCheck").onclick = () => {
+  const v = $("homeText").value.trim();
+  if (!v){ $("homeText").focus(); return; }
+  $("scamText").value = v; showTab("radar"); $("checkBtn").click();
+};
 $("rollStats").onclick = () => showTab("cabinet");
+
+/* Публичные итоги обучения: только реальные суммарные цифры с сервера, от 3 участников. Без сервера — честная надпись. */
+let pubData = null, pubAt = 0;
+async function loadPublic(){
+  if (!location.protocol.startsWith("http")){ pubData = {off: true}; renderPublic(); return; }
+  if (pubData && Date.now() - pubAt < 60000){ renderPublic(); return; }
+  try {
+    const r = await fetch("api/stats/public", {cache: "no-store"});
+    pubData = r.ok ? await r.json() : {off: true};
+  } catch(e){ pubData = {off: true}; }
+  pubAt = Date.now(); renderPublic();
+}
+function renderPublic(){
+  ["pubHome", "pubLearn"].forEach(id => {
+    const box = $(id), d = pubData;
+    if (!d){ box.replaceChildren(el("p", "hint", t("stLoading"))); return; }
+    if (d.off || typeof d.n !== "number"){ box.replaceChildren(el("p", "hint", t("pubOff"))); return; }
+    if (d.hidden){ box.replaceChildren(el("p", "hint", t("pubFew").replace("{n}", d.n))); return; }
+    const k = el("div", "kpis");
+    [[t("stN"), d.n], [t("stBefore"), num(d.before_avg) + " / 8"], [t("stAfter"), num(d.after_avg) + " / 8"], [t("stImproved"), num(d.improved_pct) + "%"]]
+      .forEach(([l, v]) => { const x = el("div", "kpi"); x.append(el("span", "", l), el("b", "", String(v))); k.appendChild(x); });
+    const note = el("p", "hint", t("pubNote")); note.style.margin = "10px 0 0";
+    box.replaceChildren(k, note);
+  });
+}
 $("footPriv").onclick = () => { showTab("uni"); $("privacy").scrollIntoView({block: "start"}); };
 
 /* ---------- Scam Radar ---------- */

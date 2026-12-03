@@ -273,6 +273,13 @@ class Handler(BaseHTTPRequestHandler):
         path, _, query = self.path.partition("?")
         if path == "/api/health":
             return self._send(200, {"ok": True, "ai": bool(API_KEY), "admin": bool(ADMIN_TOKEN)})
+        if path == "/api/stats/public":
+            # Публичная сводка обучения: только суммарные цифры и только от 3 участников.
+            rows = pilot_rows()
+            if len(rows) < MIN_GROUP:
+                return self._send(200, {"n": len(rows), "hidden": True})
+            s = stats(rows, full=False)
+            return self._send(200, {k: s[k] for k in ("n", "before_avg", "after_avg", "improved_pct")})
         if path in ("/api/pilot/stats", "/api/admin/stats"):
             if not self._admin():
                 return
