@@ -71,13 +71,13 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .lang button.on{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
 
 /* Вкладки: сегментированный переключатель с иконками */
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 14px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:4px}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:0 0 14px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:4px}
 .tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;background:transparent;border:0;color:var(--mut);padding:8px 4px;border-radius:10px;font:600 .82rem var(--font-b);cursor:pointer;min-width:0;transition:background-color var(--t-base) var(--ease-out),color var(--t-base) var(--ease-out)}
 .tabs button span{max-width:100%;text-align:center;line-height:1.15;overflow-wrap:anywhere}
 @media (max-width:400px){.tabs button{font-size:.74rem}}
 .tabs button svg{width:20px;height:20px;flex:0 0 auto}
 .tabs button.on{background:var(--card);color:var(--primary);box-shadow:var(--shadow)}
-@media (min-width:640px){.tabs button{flex-direction:row;gap:8px;min-height:46px;font-size:.92rem}}
+@media (max-width:560px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .note{display:flex;gap:10px;align-items:flex-start;background:var(--note);border:1px solid var(--line);color:var(--mut);padding:10px 12px;border-radius:12px;font-size:.84rem;margin-bottom:14px}
 .note svg{flex:0 0 18px;height:18px;color:var(--acc);margin-top:1px}
@@ -187,6 +187,87 @@ ul.psigns li{margin:7px 0}
 table.pstat{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
 table.pstat td{border-bottom:1px solid var(--line);padding:8px 4px}
 
+/* Главная */
+.hero{background:linear-gradient(160deg,#1e3a8a 0%,#172e6e 100%);color:#fff;border-radius:20px;padding:clamp(22px,5vw,36px);margin-bottom:14px;overflow:hidden}
+:root[data-theme="dark"] .hero{border:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h2{font-size:clamp(1.6rem,5.2vw,2.35rem);line-height:1.08;margin:0 0 12px;color:#fff}
+.hero p{color:#dbe4ff;font-size:1.05rem;margin:0;max-width:52ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn.gold{background:#e0b04a;color:#1b1405}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+@media (hover:hover){.btn.gold:hover:not(:disabled){background:#eabf5f}.btn.ghost:hover:not(:disabled){background:rgba(255,255,255,.1)}}
+.demo{background:#fff;color:#0b1424;border-radius:16px;padding:14px;box-shadow:0 14px 34px rgba(3,10,30,.35)}
+.demo .pfrom{color:#4b5a70}
+.demo .pbubble{background:#f1f4f9;border-color:#e2e8f0;color:#0b1424;font-size:.92rem;margin-bottom:10px}
+.demo .badge.high{color:#c62828;background:#fdecec}
+.demo ul.flags{font-size:.85rem;color:#33415a}
+@media (max-width:640px){.hero-grid{grid-template-columns:1fr}.demo{max-width:420px}}
+ul.ticks{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+ul.ticks li{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.93rem}
+ul.ticks li::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--bad);margin-top:8px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px}
+.feat{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;color:var(--text);font:inherit;box-shadow:var(--shadow);transition:border-color var(--t-base) var(--ease-out),transform var(--t-fast) var(--ease-press)}
+.feat:active{transform:scale(.98)}
+@media (hover:hover){.feat:hover{border-color:var(--primary)}}
+.feat .ic{width:40px;height:40px;border-radius:12px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center}
+.feat .ic svg{width:22px;height:22px}
+.feat b{font-family:var(--font-h);font-size:1.05rem}
+.feat span{color:var(--mut);font-size:.93rem}
+.feat em{font-style:normal;color:var(--primary);font-weight:650;font-size:.9rem;margin-top:auto;padding-top:4px}
+section.on .stag>*{animation:enter var(--t-enter) var(--ease-out) both}
+section.on .stag>*:nth-child(2){animation-delay:60ms}
+section.on .stag>*:nth-child(3){animation-delay:120ms}
+section.on .stag>*:nth-child(4){animation-delay:180ms}
+ol.num{list-style:none;counter-reset:n;margin:8px 0 0;padding:0}
+ol.num li{counter-increment:n;position:relative;padding:9px 0 9px 42px;border-top:1px solid var(--line)}
+ol.num li:first-child{border-top:0}
+ol.num li::before{content:counter(n);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font:700 .85rem var(--font-h)}
+ol.num li b{display:block;font-family:var(--font-h)}
+ol.num li span{color:var(--mut);font-size:.93rem}
+
+/* Правовая помощь */
+.right{padding:10px 0;border-top:1px solid var(--line)}
+.right:first-child{border-top:0}
+.right b{display:block;font-family:var(--font-h);margin-bottom:2px}
+.right span{color:var(--mut);font-size:.93rem}
+.org{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.org:first-child{border-top:0}
+.org .num{font:800 1.2rem var(--font-h);color:var(--primary);min-width:78px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.org b{display:block}
+.org span{display:block;color:var(--mut);font-size:.9rem}
+.org a{color:var(--primary);font-weight:600;font-size:.9rem;overflow-wrap:anywhere}
+
+/* Университет */
+details.memo{border:1px solid var(--line);border-radius:12px;margin-top:8px;background:var(--card)}
+details.memo summary{cursor:pointer;padding:10px 14px;font-weight:650;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px}
+details.memo summary::-webkit-details-marker{display:none}
+details.memo summary::after{content:"+";color:var(--mut);font-size:1.3rem;line-height:1;transition:transform var(--t-base) var(--ease-out)}
+details.memo[open] summary::after{transform:rotate(45deg)}
+details.memo ul{margin:0;padding:0 14px 12px 34px}
+details.memo li{margin:5px 0}
+details.memo[open] ul{animation:bubble var(--t-base) var(--ease-out) both}
+.qrwrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+@media (max-width:520px){.qrwrap{grid-template-columns:1fr;justify-items:start}}
+.qr{width:184px;height:184px;background:#fff;border-radius:12px;padding:8px;border:1px solid var(--line);display:grid;place-items:center;color:#4b5a70;font-size:.8rem;text-align:center}
+.qr svg{width:100%;height:100%;display:block}
+.url{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere;background:var(--card2);padding:8px 10px;border-radius:10px;font-size:.88rem;display:inline-block}
+
+/* Панель организатора и тренажёр */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0 6px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card2)}
+.kpi span{display:block;color:var(--mut);font-size:.84rem}
+.kpi b{font:800 1.6rem var(--font-h);font-variant-numeric:tabular-nums}
+.err{padding:10px 0;border-top:1px solid var(--line);font-size:.92rem}
+.err:first-of-type{border-top:0}
+.err b{color:var(--bad);font-variant-numeric:tabular-nums}
+.pfb{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);animation:enter var(--t-enter) var(--ease-out) both}
+.pfb ul{margin:6px 0 0;padding-left:20px}
+.plevel{background:var(--acc-soft);border-radius:12px;padding:12px 14px;margin:10px 0}
+.plevel b{display:block;font-family:var(--font-h)}
+footer.foot{text-align:center;color:var(--mut);font-size:.85rem;margin-top:22px}
+.linkbtn{background:none;border:0;color:var(--primary);font:inherit;font-weight:600;cursor:pointer;padding:6px;min-height:44px}
+
 /* Появление: прозрачность + небольшой сдвиг + лёгкое размытие (вход), без циклов */
 @keyframes enter{from{opacity:0;transform:translateY(8px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 @keyframes bubble{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -210,13 +291,45 @@ table.pstat td{border-bottom:1px solid var(--line);padding:8px 4px}
   </header>
 
   <nav class="tabs" id="tabs">
+    <button data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="tabHome"></span></button>
     <button data-t="radar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span data-i18n="tabRadar"></span></button>
+    <button data-t="pilot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 12 2 2 4-4"/><path d="M9 7h6"/></svg><span data-i18n="tabPilot"></span></button>
     <button data-t="law"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M7 21h10"/><path d="M5 7h14"/><path d="m5 7-3 7a4 4 0 0 0 6 0z"/><path d="m19 7-3 7a4 4 0 0 0 6 0z"/></svg><span data-i18n="tabLaw"></span></button>
     <button data-t="campus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="tabCampus"></span></button>
-    <button data-t="pilot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 12 2 2 4-4"/><path d="M9 7h6"/></svg><span data-i18n="tabPilot"></span></button>
+    <button data-t="uni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><span data-i18n="tabUni"></span></button>
   </nav>
 
   <b id="aiStatus" hidden></b>
+
+  <!-- HOME -->
+  <section id="s-home">
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <h2 data-i18n="heroTitle"></h2>
+          <p data-i18n="heroLead"></p>
+          <div class="hero-cta"><button class="btn gold" id="heroStart" data-i18n="heroStart"></button><button class="btn ghost" id="heroCheck" data-i18n="heroCheck"></button></div>
+        </div>
+        <div class="demo" aria-hidden="true">
+          <span class="pfrom">+7 747 *** 12 90</span>
+          <div class="pbubble" id="demoMsg"></div>
+          <div class="result-top"><span class="badge high" data-i18n="riskHigh"></span><b>85 / 100</b></div>
+          <ul class="flags"><li data-i18n="f_auth"></li><li data-i18n="f_code"></li><li data-i18n="f_block"></li><li data-i18n="f_urgent"></li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="probTitle"></h2>
+      <p style="margin:6px 0 0" data-i18n="probText"></p>
+      <ul class="ticks" id="probList"></ul>
+    </div>
+    <div class="grid3 stag" id="pillars"></div>
+    <div class="card">
+      <h2 data-i18n="howTitle"></h2>
+      <ol class="num" id="howList"></ol>
+      <button class="btn" id="howStart" data-i18n="heroStart"></button>
+    </div>
+  </section>
 
   <!-- RADAR -->
   <section id="s-radar">
@@ -252,6 +365,19 @@ table.pstat td{border-bottom:1px solid var(--line);padding:8px 4px}
       <button class="btn" id="lawBtn" data-i18n="ask"></button>
       <div class="ai" id="lawOut"></div>
       <div class="note hidden" id="lawNoAI" style="margin-top:10px" data-i18n="aiOff"></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="lsTitle"></h2>
+      <ol class="num" id="lsList"></ol>
+    </div>
+    <div class="card">
+      <h2 data-i18n="rgTitle"></h2>
+      <div id="rgList"></div>
+      <p class="hint" style="margin:10px 0 0" data-i18n="rgNote"></p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="orgTitle"></h2>
+      <div id="orgList"></div>
     </div>
     <div class="card">
       <h2 data-i18n="docTitle"></h2>
@@ -324,7 +450,9 @@ table.pstat td{border-bottom:1px solid var(--line);padding:8px 4px}
         <option value="m">Магистратура</option><option value="x">Другое</option>
       </select>
       <button class="btn" id="pStart">Начать тест</button>
-      <button class="btn sec" id="pStatsBtn">Итоги пилота (для организатора)</button>
+      <button class="btn sec" id="pPractice" data-i18n="practice"></button>
+      <p class="hint" style="margin:8px 0 0" data-i18n="practiceHint"></p>
+      <button class="btn sec" id="pStatsBtn" data-i18n="stOpen"></button>
     </div>
 
     <div class="card hidden" id="pQuiz">
@@ -334,6 +462,12 @@ table.pstat td{border-bottom:1px solid var(--line);padding:8px 4px}
       <div class="pbubble" id="pText"></div>
       <p class="hint">Как думаете, это мошенничество?</p>
       <div class="pgrid"><button class="btn pscam" id="pScam">Мошенничество</button><button class="btn psafe" id="pSafe">Безопасно</button></div>
+      <div class="pfb hidden" id="pFb">
+        <b id="pFbHead"></b>
+        <p id="pFbWhy" style="margin:4px 0 0"></p>
+        <div id="pFbSigns" style="margin-top:8px"></div>
+        <button class="btn" id="pNext" data-i18n="next"></button>
+      </div>
     </div>
 
     <div class="card hidden" id="pLearn">
@@ -364,23 +498,56 @@ table.pstat td{border-bottom:1px solid var(--line);padding:8px 4px}
     <div class="card hidden" id="pResult">
       <h2>Ваш результат</h2>
       <div class="pscore">
-        <div><span class="hint">До памятки</span><b id="pBefore"></b></div>
-        <div><span class="hint">После памятки</span><b id="pAfter"></b></div>
+        <div><span class="hint" id="pBeforeL"></span><b id="pBefore"></b></div>
+        <div><span class="hint" id="pAfterL"></span><b id="pAfter"></b></div>
       </div>
+      <div class="plevel" id="pLevel"><b id="pLevelHead"></b><span id="pLevelText"></span></div>
       <p id="pNote" style="margin:0 0 6px"></p>
       <p class="hint" id="pSave"></p>
       <div class="pcode" id="pCode"></div>
-      <h3 style="margin-top:16px">Разбор ответов</h3>
+      <h3 style="margin-top:16px" data-i18n="review"></h3>
       <div id="pReview"></div>
-      <button class="btn sec" id="pAgain">Пройти заново</button>
+      <button class="btn sec" id="pAgain" data-i18n="again"></button>
     </div>
 
     <div class="card hidden" id="pStats">
-      <h2>Итоги пилота</h2>
+      <h2 data-i18n="stTitle"></h2>
       <div id="pStatsBody"></div>
-      <button class="btn sec" id="pBack">Назад</button>
+      <button class="btn sec" id="pBack" data-i18n="back"></button>
     </div>
   </section>
+
+  <!-- SAFE UNIVERSITY -->
+  <section id="s-uni">
+    <div class="card">
+      <h2 data-i18n="uniTitle"></h2>
+      <p class="hint" data-i18n="uniLead"></p>
+      <h3 data-i18n="memoTitle"></h3>
+      <div id="memoList"></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="qrTitle"></h2>
+      <div class="qrwrap">
+        <div class="qr" id="qrBox"></div>
+        <div>
+          <p style="margin:0 0 10px" data-i18n="qrText"></p>
+          <span class="url" id="qrUrl"></span><br>
+          <button class="btn sec" id="qrCopy" data-i18n="copyLink"></button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="rollTitle"></h2>
+      <ol class="num" id="rollList"></ol>
+      <button class="btn sec" id="rollStats" data-i18n="stOpen"></button>
+    </div>
+    <div class="card" id="privacy">
+      <h2 data-i18n="privTitle"></h2>
+      <ul class="flags" id="privList"></ul>
+    </div>
+  </section>
+
+  <footer class="foot"><span data-i18n="foot"></span> · <button class="linkbtn" id="footPriv" data-i18n="privTitle"></button></footer>
 </div>
 
 <script>
@@ -450,6 +617,114 @@ offMiss:"The offline base covers 4 topics so far: renting and deposits, returnin
 sumTitle:"Report summary (offline analysis)",sumRec:{light:"fix or install lighting",access:"build a ramp or an accessible entrance",unsafe:"install cameras and add security patrols",equip:"send a repair request to facilities",other:"inspect the spot on the next round"},
 zones:{parking:"parking",yard:"courtyard and sports ground",passage:"passage between buildings",b126:"building 126/1",b124:"building 124/1",main:"main building (Aksakov St.)",out:"area near the campus"},reportsN:"reports"}
 };
+/* Новые разделы: главная, тренажёр, правовая помощь, университет, панель организатора.
+   Юридические факты и номера сверены 03.12.2026: УК РК ст. 190 и 232-1 (с 16.09.2025), Закон № 94-V от 21.05.2013,
+   полиция 102 и qamqor.gov.kz, KZ-CERT 1400 и t.me/kzcert, АРРФР 1459, Антифрод-центр (через банк или полицию) — по gov.kz. */
+const T2 = {
+ru:{tabHome:"Главная",tabPilot:"Тренажёр",tabUni:"Университет",
+heroTitle:"Распознай мошенника раньше, чем он тебя",
+heroLead:"ORTAQ Shield — образовательная платформа цифровой безопасности для студентов Казахстана. Проверка сообщений на мошенничество, тренажёр, правовая помощь и карта безопасности кампуса в одном приложении.",
+heroStart:"Начать обучение",heroCheck:"Проверить сообщение",
+probTitle:"Почему это важно",
+probText:"Интернет-мошенники всё чаще выбирают студентов: у них первые карты и стипендии, много подработок в Telegram и мало опыта. Схемы меняются быстро, а одна ошибка — код из SMS, файл .apk или «аренда карты» — может стоить денег, аккаунта и даже уголовного дела.",
+probList:["«Служба безопасности банка» просит код из SMS","Подработка «за лайки» со взносом вперёд","«Аренда карты»: дропперство — статья 232-1 УК РК","Угон WhatsApp и Telegram через «голосование»"],
+pillars:[["radar","Цифровая безопасность","Scam Radar проверяет сообщение за секунду и объясняет, какие признаки выдают мошенника."],["uni","Защита данных","Памятки: пароли, коды, двухфакторная защита и что нельзя отправлять незнакомым."],["law","Правовая грамотность","Права граждан, пошаговые действия при мошенничестве, официальные организации и генератор заявлений."]],
+openBtn:"Открыть",howTitle:"Как проходит обучение",
+how:["8 сообщений: отличите мошенника от обычного сообщения","Короткая памятка: 7 признаков мошенничества","Ещё 8 сообщений и разбор каждого ответа с признаками","Оценка знаний и сравнение «до и после»"],
+practice:"Тренировка с подсказками",practiceHint:"16 сообщений с объяснением после каждого ответа. Результат не сохраняется.",
+fbOk:"Верно",fbBad:"Ошибка",isScam:"это мошенничество",isSafe:"это безопасно",signs:"Признаки мошенничества:",noSigns:"Признаков мошенничества нет.",next:"Дальше",
+level:"Оценка знаний",lvl3:"Отлично: вы уверенно распознаёте мошеннические схемы. Поделитесь платформой с одногруппниками.",lvl2:"Хорошо: большинство схем вы видите. Повторите признаки в разборе ниже.",lvl1:"Стоит потренироваться: пройдите тренировку с подсказками и перечитайте памятку.",
+correct:"Верных ответов",mistakes:"Ошибок",of:"из",review:"Разбор ответов",again:"Пройти заново",
+stTitle:"Панель организатора",stOpen:"Панель организатора",stN:"Участников",stBefore:"До памятки",stAfter:"После памятки",stImproved:"Улучшили результат",stUseful:"Полезность (1–5)",stMet:"Сталкивались с мошенниками",
+stCmp:"Сравнение до и после (средний балл из 8)",stGrowth:"Рост после обучения",stErr:"Самые частые ошибки",stErrOf:"ошиблись",stNoErr:"Ошибок пока нет.",stCourse:"Участники по курсам",stItems:"Верных ответов по каждому сообщению",
+stNote:"Только реальные анонимные результаты теста. Персональные данные не собираются, ответы отдельных участников не показываются.",
+stEmpty:"Пока никто не прошёл тест.",stNoServer:"Статистика собирается только на сервере: https://ortaq-shield.onrender.com/#stats. Здесь данных нет.",stLoading:"Загружаю…",back:"Назад",
+courseL:{"1":"1 курс","2":"2 курс","3":"3 курс","4":"4 курс","m":"Магистратура","x":"Другое","":"Не указан"},
+lsTitle:"Если вас обманули в интернете: что делать",
+ls:["Сразу позвоните в банк по номеру на обороте карты или в приложении и заблокируйте карту. Чем быстрее, тем больше шансов остановить перевод.","Попросите заблокировать счёт получателя через Антифрод-центр. Это можно сделать через свой банк или полицию.","Подайте заявление в полицию: онлайн на qamqor.gov.kz («Подать заявление в полицию») или по номеру 102.","Сохраните доказательства: скриншоты переписки, номера телефонов, ссылки, чеки и выписку по счёту. Ничего не удаляйте.","Смените пароли от банка, почты, eGov и мессенджеров, включите двухфакторную защиту.","Сообщите о фишинговом сайте или ссылке в KZ-CERT: 1400 (круглосуточно, бесплатно) или Telegram @kzcert.","Если банк не помог, пожалуйтесь в Агентство по регулированию и развитию финансового рынка (АРРФР): 1459."],
+rgTitle:"Ваши права и ответственность",
+rights:[["Защита от мошенничества","Мошенничество — это хищение чужого имущества или приобретение права на него путём обмана или злоупотребления доверием (ст. 190 УК РК). Обман пользователя информационной системы или интернета — отягчающий признак (ч. 2 ст. 190)."],["Право обратиться в полицию","Сообщить о преступлении можно онлайн на qamqor.gov.kz или по номеру 102. Сохраните доказательства: они нужны для расследования."],["Защита персональных данных","Сбор и обработку персональных данных регулирует Закон РК «О персональных данных и их защите» от 21 мая 2013 года № 94-V. Банки и госорганы не спрашивают коды из SMS, PIN и CVV."],["Жалоба на финансовую организацию","Если банк или МФО нарушает ваши права, обратитесь в АРРФР: call-центр 1459 (бесплатно)."],["Ответственность за «аренду карты»","С 16 сентября 2025 года действует ст. 232-1 УК РК (дропперство): передача своей карты, счёта или доступа к ним третьим лицам и проведение незаконных переводов. Наказание — вплоть до 7 лет лишения свободы."]],
+rgNote:"Тексты законов сверяйте на adilet.zan.kz: редакции меняются.",
+orgTitle:"Официальные организации",
+orgs:[["102","Полиция","Заявление о мошенничестве онлайн","https://qamqor.gov.kz"],["1400","KZ-CERT","Фишинговые сайты и компьютерные инциденты, круглосуточно","https://t.me/kzcert"],["1459","АРРФР","Жалобы на банки и микрофинансовые организации","https://www.gov.kz/memleket/entities/ardfm"],["gov.kz","Памятка правительства","«Как защититься от мошенников»","https://www.gov.kz/situations/733/intro?lang=ru"],["Әділет","adilet.zan.kz","Официальные тексты законов","https://adilet.zan.kz"],["eGov","egov.kz","Госуслуги онлайн: только этот адрес","https://egov.kz"]],
+uniTitle:"Безопасный университет",uniLead:"Раздел для студентов и кураторов: памятки, QR-код для распространения и план внедрения в вузе.",memoTitle:"Памятки по цифровой безопасности",
+memos:[["Коды и пароли",["Код из SMS, PIN и CVV не называйте никому: банк и eGov их не спрашивают.","Для каждого сервиса — свой пароль. Удобно хранить их в менеджере паролей.","Включите двухфакторную защиту в WhatsApp, Telegram, почте и банке."]],["Ссылки и файлы",["Проверяйте адрес сайта: госуслуги — только egov.kz, сайты банков обычно в зоне .kz.","Не открывайте сокращённые ссылки от незнакомцев.","Не устанавливайте файлы .apk и программы удалённого доступа по чужой просьбе."]],["Мессенджеры",["«Проголосуй и пришли код» — так угоняют аккаунты.","Друг просит денег с нового номера? Перезвоните ему голосом.","В Telegram скройте номер телефона и включите облачный пароль."]],["Карта и деньги",["Не сдавайте карту в аренду и не пропускайте чужие деньги через свой счёт: это ст. 232-1 УК РК.","Не платите вперёд за работу, приз или доставку.","Для покупок в интернете заведите отдельную карту с небольшим остатком."]],["Персональные данные",["Не отправляйте незнакомым фото удостоверения, ИИН и селфи с документом.","Не публикуйте открыто номер телефона, адрес общежития и расписание.","Проверяйте, какие разрешения просят приложения."]],["Если что-то случилось",["Банк: номер на обороте карты.","Полиция: 102 или qamqor.gov.kz.","Фишинговый сайт: KZ-CERT, 1400."]]],
+qrTitle:"Поделиться платформой",qrText:"Отсканируйте камерой телефона или распечатайте для стенда, общежития и кураторского часа.",qrFail:"QR-код не загрузился без интернета. Адрес — рядом.",copyLink:"Скопировать ссылку",
+rollTitle:"Внедрение в университете",
+roll:[["Пилот","Группа из 15–20 студентов проходит тест «до и после», около 5 минут."],["Анализ","Панель организатора показывает число участников, рост результатов и частые ошибки."],["Распространение","QR-коды в корпусах и общежитиях, ссылка в чатах групп и на сайте вуза."],["Учебный процесс","Кураторские часы и адаптация первокурсников: 15 минут на тренажёр и памятки."],["Safe Campus","Администрация получает анонимные обращения о проблемных местах кампуса."],["Масштабирование","Платформа работает на трёх языках; для другого вуза достаточно заменить карту кампуса."]],
+privTitle:"Принципы обработки данных",
+priv:["Тест анонимный: мы не спрашиваем имя, телефон, почту и ИИН. Курс указывать не обязательно.","Сохраняются только ответы теста, баллы и время прохождения. IP-адреса в результаты не записываются.","В статистике видны только суммарные цифры, ответы отдельного студента не показываются.","Обращения Safe Campus анонимные и хранятся в браузере вашего устройства.","Текст в Scam Radar проверяется прямо на устройстве и не сохраняется. На сервер ИИ текст уходит только по кнопке «Глубокий анализ ИИ» или вопросу AI-юристу.","Генератор документов работает в браузере: ФИО и описание никуда не отправляются.","Правила работы с персональными данными: Закон РК «О персональных данных и их защите» № 94-V (adilet.zan.kz)."],
+foot:"ORTAQ Shield · конкурс ORTAQ 2026"},
+kk:{tabHome:"Басты бет",tabPilot:"Жаттықтырғыш",tabUni:"Университет",
+heroTitle:"Алаяқты ол сізді алдағанша таныңыз",
+heroLead:"ORTAQ Shield — Қазақстан студенттеріне арналған цифрлық қауіпсіздік білім беру платформасы. Хабарламаны алаяқтыққа тексеру, жаттықтырғыш, құқықтық көмек және кампус қауіпсіздігі картасы бір қосымшада.",
+heroStart:"Оқуды бастау",heroCheck:"Хабарламаны тексеру",
+probTitle:"Бұл неге маңызды",
+probText:"Интернет-алаяқтар студенттерді жиі нысанаға алады: оларда алғашқы карталар мен шәкіртақы, Telegram-да жұмыс ұсыныстары көп, ал тәжірибе аз. Схемалар тез өзгереді, ал бір қате — SMS-код, .apk файлы немесе «картаны жалға беру» — ақшадан, аккаунттан айыруы, тіпті қылмыстық іске әкелуі мүмкін.",
+probList:["«Банктің қауіпсіздік қызметі» SMS-кодты сұрайды","Алдын ала жарнамен «лайк үшін» жұмыс","«Картаны жалға беру»: дропперлік — ҚР ҚК 232-1-бабы","«Дауыс беру» арқылы WhatsApp пен Telegram-ды ұрлау"],
+pillars:[["radar","Цифрлық қауіпсіздік","Scam Radar хабарламаны бір секундта тексеріп, алаяқты қандай белгілер әшкерелейтінін түсіндіреді."],["uni","Деректерді қорғау","Жаднамалар: құпия сөздер, кодтар, екі факторлы қорғау және бейтаныстарға не жіберуге болмайды."],["law","Құқықтық сауаттылық","Азаматтардың құқықтары, алаяқтық кезіндегі қадамдар, ресми ұйымдар және өтініш генераторы."]],
+openBtn:"Ашу",howTitle:"Оқу қалай өтеді",
+how:["8 хабарлама: алаяқты қарапайым хабарламадан ажыратыңыз","Қысқа жаднама: алаяқтықтың 7 белгісі","Тағы 8 хабарлама және әр жауапты белгілерімен талдау","Білімді бағалау және «дейін және кейін» салыстыру"],
+practice:"Кеңестермен жаттығу",practiceHint:"Әр жауаптан кейін түсіндірмесі бар 16 хабарлама. Нәтиже сақталмайды. Хабарламалар орыс тілінде.",
+fbOk:"Дұрыс",fbBad:"Қате",isScam:"бұл алаяқтық",isSafe:"бұл қауіпсіз",signs:"Алаяқтық белгілері:",noSigns:"Алаяқтық белгілері жоқ.",next:"Әрі қарай",
+level:"Білімді бағалау",lvl3:"Өте жақсы: алаяқтық схемаларын сенімді танисыз. Платформаны топтастарыңызбен бөлісіңіз.",lvl2:"Жақсы: схемалардың көбін көресіз. Төмендегі талдаудан белгілерді қайталаңыз.",lvl1:"Жаттығу керек: кеңестермен жаттығудан өтіп, жаднаманы қайта оқыңыз.",
+correct:"Дұрыс жауаптар",mistakes:"Қателер",of:"/",review:"Жауаптарды талдау",again:"Қайта өту",
+stTitle:"Ұйымдастырушы панелі",stOpen:"Ұйымдастырушы панелі",stN:"Қатысушылар",stBefore:"Жаднамаға дейін",stAfter:"Жаднамадан кейін",stImproved:"Нәтижесін жақсартты",stUseful:"Пайдалылығы (1–5)",stMet:"Алаяқтарға тап болған",
+stCmp:"Дейін және кейін салыстыру (8-ден орташа балл)",stGrowth:"Оқудан кейінгі өсім",stErr:"Ең жиі қателер",stErrOf:"қателесті",stNoErr:"Әзірге қате жоқ.",stCourse:"Курстар бойынша қатысушылар",stItems:"Әр хабарлама бойынша дұрыс жауаптар",
+stNote:"Тек тесттің нақты анонимді нәтижелері. Жеке деректер жиналмайды, жеке қатысушылардың жауаптары көрсетілмейді.",
+stEmpty:"Әзірге ешкім тест тапсырған жоқ.",stNoServer:"Статистика тек серверде жиналады: https://ortaq-shield.onrender.com/#stats. Мұнда деректер жоқ.",stLoading:"Жүктелуде…",back:"Артқа",
+courseL:{"1":"1 курс","2":"2 курс","3":"3 курс","4":"4 курс","m":"Магистратура","x":"Басқа","":"Көрсетілмеген"},
+lsTitle:"Интернетте алданып қалсаңыз: не істеу керек",
+ls:["Картаның артындағы немесе қосымшадағы нөмір бойынша банкке бірден қоңырау шалып, картаны бұғаттаңыз. Неғұрлым тез болса, аударымды тоқтату мүмкіндігі соғұрлым жоғары.","Алушының шотын Антифрод-орталық арқылы бұғаттауды сұраңыз. Мұны өз банкіңіз немесе полиция арқылы жасауға болады.","Полицияға өтініш беріңіз: qamqor.gov.kz сайтында («Полицияға өтініш беру») немесе 102 нөмірі бойынша.","Дәлелдерді сақтаңыз: хат алмасу скриншоттары, телефон нөмірлері, сілтемелер, чектер және шот үзінді көшірмесі. Ештеңені өшірмеңіз.","Банк, пошта, eGov және мессенджерлердің құпия сөздерін ауыстырып, екі факторлы қорғауды қосыңыз.","Фишингтік сайт немесе сілтеме туралы KZ-CERT-ке хабарлаңыз: 1400 (тәулік бойы, тегін) немесе Telegram @kzcert.","Банк көмектеспесе, Қаржы нарығын реттеу және дамыту агенттігіне (ҚНРДА) шағымданыңыз: 1459."],
+rgTitle:"Сіздің құқықтарыңыз бен жауапкершілігіңіз",
+rights:[["Алаяқтықтан қорғау","Алаяқтық — бөтеннің мүлкін алдау немесе сенімді теріс пайдалану арқылы жымқыру немесе оған құқық алу (ҚР ҚК 190-бабы). Ақпараттық жүйе немесе интернет пайдаланушысын алдау — ауырлататын белгі (190-баптың 2-бөлігі)."],["Полицияға жүгіну құқығы","Қылмыс туралы qamqor.gov.kz арқылы онлайн немесе 102 нөмірі бойынша хабарлауға болады. Дәлелдерді сақтаңыз: олар тергеуге қажет."],["Дербес деректерді қорғау","Дербес деректерді жинау мен өңдеуді «Дербес деректер және оларды қорғау туралы» 2013 жылғы 21 мамырдағы № 94-V ҚР Заңы реттейді. Банктер мен мемлекеттік органдар SMS-кодты, PIN және CVV сұрамайды."],["Қаржы ұйымына шағым","Банк немесе МҚҰ құқықтарыңызды бұзса, ҚНРДА-ға жүгініңіз: call-орталық 1459 (тегін)."],["«Картаны жалға беру» үшін жауапкершілік","2025 жылғы 16 қыркүйектен бастап ҚР ҚК 232-1-бабы (дропперлік) қолданылады: картаңызды, шотыңызды немесе оларға қол жеткізуді үшінші тұлғаларға беру және заңсыз аударымдар жасау. Жазасы — 7 жылға дейін бас бостандығынан айыру."]],
+rgNote:"Заң мәтіндерін adilet.zan.kz сайтынан тексеріңіз: редакциялар өзгереді.",
+orgTitle:"Ресми ұйымдар",
+orgs:[["102","Полиция","Алаяқтық туралы онлайн өтініш","https://qamqor.gov.kz"],["1400","KZ-CERT","Фишингтік сайттар мен компьютерлік инциденттер, тәулік бойы","https://t.me/kzcert"],["1459","ҚНРДА","Банктер мен микроқаржы ұйымдарына шағымдар","https://www.gov.kz/memleket/entities/ardfm"],["gov.kz","Үкімет жаднамасы","«Алаяқтардан қалай қорғануға болады»","https://www.gov.kz/situations/733/intro?lang=kk"],["Әділет","adilet.zan.kz","Заңдардың ресми мәтіндері","https://adilet.zan.kz"],["eGov","egov.kz","Мемлекеттік қызметтер онлайн: тек осы мекенжай","https://egov.kz"]],
+uniTitle:"Қауіпсіз университет",uniLead:"Студенттер мен кураторларға арналған бөлім: жаднамалар, тарату үшін QR-код және ЖОО-да енгізу жоспары.",memoTitle:"Цифрлық қауіпсіздік жаднамалары",
+memos:[["Кодтар мен құпия сөздер",["SMS-кодты, PIN және CVV-ді ешкімге айтпаңыз: банк пен eGov оларды сұрамайды.","Әр сервиске бөлек құпия сөз қойыңыз. Оларды құпия сөз менеджерінде сақтау ыңғайлы.","WhatsApp, Telegram, пошта және банкте екі факторлы қорғауды қосыңыз."]],["Сілтемелер мен файлдар",["Сайт мекенжайын тексеріңіз: мемлекеттік қызметтер — тек egov.kz, банк сайттары әдетте .kz аймағында.","Бейтаныстардан келген қысқартылған сілтемелерді ашпаңыз.","Біреудің өтінішімен .apk файлдарын және қашықтан қол жеткізу бағдарламаларын орнатпаңыз."]],["Мессенджерлер",["«Дауыс беріп, кодты жібер» — аккаунттар осылай ұрланады.","Дос жаңа нөмірден ақша сұрады ма? Оған дауыспен қоңырау шалыңыз.","Telegram-да телефон нөміріңізді жасырып, бұлттық құпия сөзді қосыңыз."]],["Карта және ақша",["Картаны жалға бермеңіз және бөтен ақшаны шотыңыз арқылы өткізбеңіз: бұл ҚР ҚК 232-1-бабы.","Жұмыс, сыйлық немесе жеткізу үшін алдын ала төлемеңіз.","Интернеттегі сатып алуларға қалдығы аз бөлек карта ашыңыз."]],["Дербес деректер",["Бейтаныстарға жеке куәлік фотосын, ЖСН-ді және құжатпен селфиді жібермеңіз.","Телефон нөмірін, жатақхана мекенжайын және кестеңізді ашық жарияламаңыз.","Қосымшалар қандай рұқсат сұрайтынын тексеріңіз."]],["Бірдеңе болса",["Банк: картаның артындағы нөмір.","Полиция: 102 немесе qamqor.gov.kz.","Фишингтік сайт: KZ-CERT, 1400."]]],
+qrTitle:"Платформамен бөлісу",qrText:"Телефон камерасымен сканерлеңіз немесе стендке, жатақханаға және кураторлық сағатқа басып шығарыңыз.",qrFail:"QR-код интернетсіз жүктелмеді. Мекенжай — қасында.",copyLink:"Сілтемені көшіру",
+rollTitle:"Университетте енгізу",
+roll:[["Пилот","15–20 студенттен тұратын топ «дейін және кейін» тестін тапсырады, шамамен 5 минут."],["Талдау","Ұйымдастырушы панелі қатысушылар санын, нәтиже өсімін және жиі қателерді көрсетеді."],["Тарату","Корпустар мен жатақханалардағы QR-кодтар, топ чаттарындағы және ЖОО сайтындағы сілтеме."],["Оқу процесі","Кураторлық сағаттар және бірінші курстарды бейімдеу: жаттықтырғыш пен жаднамаларға 15 минут."],["Safe Campus","Әкімшілік кампустың проблемалы жерлері туралы анонимді өтініштер алады."],["Кеңейту","Платформа үш тілде жұмыс істейді; басқа ЖОО үшін кампус картасын ауыстыру жеткілікті."]],
+privTitle:"Деректерді өңдеу қағидаттары",
+priv:["Тест анонимді: аты-жөніңізді, телефоныңызды, поштаңызды және ЖСН-ді сұрамаймыз. Курсты көрсету міндетті емес.","Тек тест жауаптары, баллдар және тапсыру уақыты сақталады. IP-мекенжайлар нәтижелерге жазылмайды.","Статистикада тек жиынтық сандар көрінеді, жеке студенттің жауаптары көрсетілмейді.","Safe Campus өтініштері анонимді және құрылғыңыздың браузерінде сақталады.","Scam Radar мәтінді құрылғының өзінде тексереді және сақтамайды. ЖИ серверіне мәтін тек «ЖИ терең талдауы» батырмасымен немесе AI-заңгерге сұрақпен жіберіледі.","Құжат генераторы браузерде жұмыс істейді: аты-жөніңіз бен сипаттама ешқайда жіберілмейді.","Дербес деректермен жұмыс ережелері: «Дербес деректер және оларды қорғау туралы» № 94-V ҚР Заңы (adilet.zan.kz)."],
+foot:"ORTAQ Shield · ORTAQ 2026 байқауы"},
+en:{tabHome:"Home",tabPilot:"Trainer",tabUni:"University",
+heroTitle:"Spot the scammer before they spot you",
+heroLead:"ORTAQ Shield is a digital safety learning platform for students in Kazakhstan. Message fraud checks, a trainer, legal help and a campus safety map in one app.",
+heroStart:"Start learning",heroCheck:"Check a message",
+probTitle:"Why it matters",
+probText:"Online scammers increasingly target students: first bank cards and stipends, plenty of Telegram side-job offers and little experience. Schemes change fast, and one mistake — an SMS code, an .apk file or “renting out” a card — can cost money, an account or even a criminal case.",
+probList:["A “bank security service” asks for an SMS code","A “paid likes” side job with an upfront fee","“Renting out” a card: money muling is a crime under Article 232-1","WhatsApp and Telegram hijacking via “voting”"],
+pillars:[["radar","Digital safety","Scam Radar checks a message in a second and explains which signs give the scammer away."],["uni","Data protection","Guides: passwords, codes, two-factor protection and what never to send to strangers."],["law","Legal literacy","Citizens' rights, step-by-step actions after fraud, official organizations and a document generator."]],
+openBtn:"Open",howTitle:"How the training works",
+how:["8 messages: tell a scam from a normal message","A short guide: 7 signs of fraud","8 more messages and a review of every answer with its signs","Knowledge score and a before/after comparison"],
+practice:"Practice with hints",practiceHint:"16 messages with an explanation after each answer. Results are not saved. Messages are in Russian.",
+fbOk:"Correct",fbBad:"Wrong",isScam:"this is a scam",isSafe:"this is safe",signs:"Signs of fraud:",noSigns:"No signs of fraud.",next:"Next",
+level:"Knowledge score",lvl3:"Excellent: you confidently recognize scam schemes. Share the platform with your classmates.",lvl2:"Good: you spot most schemes. Review the signs in the breakdown below.",lvl1:"Needs practice: try the practice mode with hints and reread the guide.",
+correct:"Correct answers",mistakes:"Mistakes",of:"of",review:"Answer review",again:"Try again",
+stTitle:"Organizer dashboard",stOpen:"Organizer dashboard",stN:"Participants",stBefore:"Before the guide",stAfter:"After the guide",stImproved:"Improved their score",stUseful:"Usefulness (1–5)",stMet:"Have met scammers",
+stCmp:"Before vs after (average score out of 8)",stGrowth:"Growth after training",stErr:"Most common mistakes",stErrOf:"got it wrong",stNoErr:"No mistakes yet.",stCourse:"Participants by year",stItems:"Correct answers per message",
+stNote:"Only real anonymous quiz results. No personal data is collected, and individual answers are never shown.",
+stEmpty:"Nobody has taken the quiz yet.",stNoServer:"Statistics are collected on the server only: https://ortaq-shield.onrender.com/#stats. There is no data here.",stLoading:"Loading…",back:"Back",
+courseL:{"1":"Year 1","2":"Year 2","3":"Year 3","4":"Year 4","m":"Master's","x":"Other","":"Not specified"},
+lsTitle:"Scammed online? What to do",
+ls:["Call your bank right away using the number on the back of your card or in the app, and block the card. The faster you act, the better the chance to stop the transfer.","Ask for the recipient's account to be blocked through the Anti-fraud Center. You can do this via your bank or the police.","File a police report: online at qamqor.gov.kz (“Submit a report to the police”) or by calling 102.","Keep the evidence: chat screenshots, phone numbers, links, receipts and your account statement. Delete nothing.","Change your bank, email, eGov and messenger passwords and turn on two-factor protection.","Report a phishing site or link to KZ-CERT: 1400 (24/7, free) or Telegram @kzcert.","If the bank did not help, complain to the Agency for Regulation and Development of the Financial Market (ARDFM): 1459."],
+rgTitle:"Your rights and responsibilities",
+rights:[["Protection from fraud","Fraud is theft of another person's property, or acquiring the right to it, by deception or abuse of trust (Article 190 of the Criminal Code of Kazakhstan). Deceiving a user of an information system or the Internet is an aggravating factor (Part 2 of Article 190)."],["The right to go to the police","You can report a crime online at qamqor.gov.kz or by calling 102. Keep the evidence: investigators need it."],["Personal data protection","Collecting and processing personal data is governed by the Law “On Personal Data and Their Protection” No. 94-V of 21 May 2013. Banks and government bodies do not ask for SMS codes, PINs or CVVs."],["Complaints about financial institutions","If a bank or microfinance organization violates your rights, contact the ARDFM: call center 1459 (free)."],["Liability for “renting out” a card","Since 16 September 2025, Article 232-1 of the Criminal Code (money muling) has been in force: handing your card, account or access to them to third parties and making illegal transfers. Penalties go up to 7 years in prison."]],
+rgNote:"Check legal texts at adilet.zan.kz: versions change.",
+orgTitle:"Official organizations",
+orgs:[["102","Police","Online fraud report","https://qamqor.gov.kz"],["1400","KZ-CERT","Phishing sites and computer incidents, 24/7","https://t.me/kzcert"],["1459","ARDFM","Complaints about banks and microfinance organizations","https://www.gov.kz/memleket/entities/ardfm?lang=en"],["gov.kz","Government guide","“How to protect yourself from scammers”","https://www.gov.kz/situations/733/intro?lang=en"],["Әділет","adilet.zan.kz","Official texts of laws","https://adilet.zan.kz"],["eGov","egov.kz","Public services online: this address only","https://egov.kz"]],
+uniTitle:"Safe University",uniLead:"A section for students and curators: safety guides, a QR code for sharing and a rollout plan for universities.",memoTitle:"Digital safety guides",
+memos:[["Codes and passwords",["Never share SMS codes, PINs or CVVs: banks and eGov never ask for them.","Use a separate password for every service. A password manager makes this easy.","Turn on two-factor protection in WhatsApp, Telegram, email and your bank."]],["Links and files",["Check the address: public services are only at egov.kz, bank sites are usually in the .kz zone.","Do not open shortened links from strangers.","Do not install .apk files or remote-access apps because someone asked you to."]],["Messengers",["“Vote and send me the code” is how accounts get hijacked.","A friend asks for money from a new number? Call them by voice.","In Telegram, hide your phone number and turn on a cloud password."]],["Cards and money",["Never rent out your card or pass someone else's money through your account: this is Article 232-1 of the Criminal Code.","Never pay upfront for a job, a prize or a delivery.","Use a separate card with a small balance for online shopping."]],["Personal data",["Do not send strangers a photo of your ID, your IIN or a selfie with a document.","Do not post your phone number, dorm address or schedule publicly.","Check which permissions apps ask for."]],["If something happened",["Bank: the number on the back of your card.","Police: 102 or qamqor.gov.kz.","Phishing site: KZ-CERT, 1400."]]],
+qrTitle:"Share the platform",qrText:"Scan with a phone camera or print it for notice boards, dormitories and curator hours.",qrFail:"The QR code could not load offline. The address is next to it.",copyLink:"Copy link",
+rollTitle:"Rolling out at a university",
+roll:[["Pilot","A group of 15–20 students takes the before/after quiz, about 5 minutes."],["Analysis","The organizer dashboard shows participants, score growth and common mistakes."],["Distribution","QR codes in buildings and dorms, a link in group chats and on the university site."],["Curriculum","Curator hours and first-year orientation: 15 minutes for the trainer and guides."],["Safe Campus","The administration receives anonymous reports about problem spots on campus."],["Scaling","The platform works in three languages; another university only needs its own campus map."]],
+privTitle:"Data processing principles",
+priv:["The quiz is anonymous: we do not ask for your name, phone, email or IIN. Your year of study is optional.","Only quiz answers, scores and completion time are stored. IP addresses are not written to the results.","Statistics show totals only; individual students' answers are never displayed.","Safe Campus reports are anonymous and stay in your device's browser.","Scam Radar checks text on your device and does not store it. Text goes to the AI server only when you press “Deep AI analysis” or ask the AI Lawyer.","The document generator runs in the browser: your name and description are not sent anywhere.","Personal data rules: Law of Kazakhstan “On Personal Data and Their Protection” No. 94-V (adilet.zan.kz)."],
+foot:"ORTAQ Shield · ORTAQ 2026 contest"}
+};
+Object.keys(T2).forEach(l => Object.assign(T[l], T2[l]));
 let lang = "ru";
 const t = k => (T[lang] && T[lang][k] !== undefined) ? T[lang][k] : T.ru[k];
 const $ = id => document.getElementById(id);
@@ -473,17 +748,88 @@ function applyLang(){
   $("aiStatus").textContent = t(aiMode === "claude" ? "aiClaude" : aiMode === "server" ? "aiServer" : "aiOffline");
   renderCampus();
   $("docBtn").dataset.rendered = "";
+  renderStatic();
 }
+/* Тексты новых разделов: только textContent, иконки — постоянные SVG из кода. */
+function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function fillList(id, items, make){ $(id).replaceChildren(...items.map(make)); }
+const ICONS = {
+  radar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+  uni:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  law:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M7 21h10"/><path d="M5 7h14"/><path d="m5 7-3 7a4 4 0 0 0 6 0z"/><path d="m19 7-3 7a4 4 0 0 0 6 0z"/></svg>'
+};
+function renderStatic(){
+  $("demoMsg").textContent = EX[0][lang] || EX[0].ru;
+  fillList("probList", t("probList"), s => el("li", "", s));
+  fillList("pillars", t("pillars"), ([k, h, d]) => {
+    const b = el("button", "feat"); b.type = "button"; b.onclick = () => showTab(k);
+    const ic = el("span", "ic"); ic.innerHTML = ICONS[k];
+    b.append(ic, el("b", "", h), el("span", "", d), el("em", "", t("openBtn") + " →")); return b;
+  });
+  fillList("howList", t("how"), s => el("li", "", s));
+  fillList("lsList", t("ls"), s => el("li", "", s));
+  fillList("rgList", t("rights"), ([h, d]) => { const r = el("div", "right"); r.append(el("b", "", h), el("span", "", d)); return r; });
+  fillList("orgList", t("orgs"), ([n, h, d, url]) => {
+    const r = el("div", "org"), box = el("div"), a = el("a", "", url.replace(/^https?:\/\/(www\.)?/, "").replace(/\?.*$/, ""));
+    a.href = url; a.target = "_blank"; a.rel = "noopener";
+    box.append(el("b", "", h), el("span", "", d), a); r.append(el("span", "num", n), box); return r;
+  });
+  fillList("memoList", t("memos"), ([h, items]) => {
+    const d = el("details", "memo"), ul = el("ul");
+    items.forEach(s => ul.appendChild(el("li", "", s)));
+    d.append(el("summary", "", h), ul); return d;
+  });
+  fillList("rollList", t("roll"), ([h, d]) => { const li = el("li"); li.append(el("b", "", h), el("span", "", d)); return li; });
+  fillList("privList", t("priv"), s => el("li", "", s));
+  $("qrUrl").textContent = SITE;
+  if (!$("qrBox").firstElementChild && qrState === "fail") $("qrBox").textContent = t("qrFail");
+  if (lastStats && !$("pStats").classList.contains("hidden")) pRenderStats(lastStats);
+}
+
+/* QR-код: библиотека qrcode-generator грузится с cdnjs только при открытии раздела. Без интернета — адрес текстом. */
+const SITE = "https://ortaq-shield.onrender.com/";
+let qrState = "";
+function renderQR(){
+  if (qrState) return; qrState = "loading";
+  const fail = () => { qrState = "fail"; $("qrBox").textContent = t("qrFail"); };
+  const draw = () => {
+    try {
+      const q = qrcode(0, "M"); q.addData(SITE); q.make();
+      const n = q.getModuleCount(); let d = "";
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += "M" + c + " " + r + "h1v1h-1z";
+      const svg = svgEl("svg", {viewBox: "-2 -2 " + (n + 4) + " " + (n + 4), role: "img", "aria-label": "QR " + SITE, "shape-rendering": "crispEdges"});
+      svg.appendChild(svgEl("path", {d, fill: "#0b1424"}));
+      $("qrBox").replaceChildren(svg); qrState = "ok";
+    } catch(e){ fail(); }
+  };
+  if (window.qrcode) return draw();
+  const s = document.createElement("script");
+  s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js";
+  s.onload = draw; s.onerror = fail; document.head.appendChild(s);
+}
+$("qrCopy").onclick = async () => {
+  try { await navigator.clipboard.writeText(SITE); $("qrCopy").textContent = t("copied"); setTimeout(() => $("qrCopy").textContent = t("copyLink"), 1500); } catch(e){}
+};
 function fillChips(id, items, onPick){
   const box = $(id); box.replaceChildren();
   items.forEach(x => { const c = document.createElement("button"); c.className = "chip"; c.textContent = x.length > 70 ? x.slice(0, 68) + "…" : x; c.onclick = () => onPick(x); box.appendChild(c); });
 }
 $("lang").onclick = e => { const b = e.target.closest("button"); if (b) { lang = b.dataset.l; applyLang(); } };
 $("tabs").onclick = e => { const b = e.target.closest("button"); if (!b) return; showTab(b.dataset.t); };
-function showTab(n){
-  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x.dataset.t === n));
+const TABS = ["home", "radar", "pilot", "law", "campus", "uni"];
+function showTab(n, keepHash){
+  if (!TABS.includes(n)) n = "home";
+  document.querySelectorAll("#tabs button").forEach(x => { x.classList.toggle("on", x.dataset.t === n); x.setAttribute("aria-current", x.dataset.t === n ? "page" : "false"); });
   document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === "s-" + n));
+  if (n === "uni") renderQR();
+  if (!keepHash && location.hash !== "#" + n){ try { history.replaceState(null, "", "#" + n); } catch(e){} }
+  window.scrollTo(0, 0);
 }
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h === "stats"){ showTab("pilot", true); pLoadStats(); } else showTab(h, true); });
+$("heroStart").onclick = $("howStart").onclick = () => { showTab("pilot"); pShow("pIntro"); };
+$("heroCheck").onclick = () => showTab("radar");
+$("rollStats").onclick = () => { showTab("pilot"); pLoadStats(); };
+$("footPriv").onclick = () => { showTab("uni"); $("privacy").scrollIntoView({block: "start"}); };
 
 /* ---------- Scam Radar ---------- */
 const EX = [
@@ -786,23 +1132,66 @@ const PILOT_B = [
  {id:"b7",s:1,from:"«Министерство»",text:"Скачай приложение для получения гранта: grant2026.apk",why:"Файл .apk со стороны — это вирус, который читает ваши SMS и банковские коды."},
  {id:"b8",s:0,from:"Соседка по комнате",text:"Ключи оставила у вахтёра, заберёшь после пар?",why:"Обычное бытовое сообщение."}
 ];
+// Признаки (ключи из RULES) для каждого мошеннического сообщения — для разбора и тренировки.
+const PSIGNS = {a1:["f_auth","f_code","f_block"],a3:["f_job","f_money"],a4:["f_vote","f_code"],a6:["f_drop","f_secret"],a7:["f_egov","f_fake","f_block"],
+  b1:["f_friend","f_urgent"],b3:["f_market","f_link"],b4:["f_loan","f_remote","f_auth"],b6:["f_prize","f_money","f_short"],b7:["f_apk","f_grant"]};
 const PCARDS = ["pIntro","pQuiz","pLearn","pSurvey","pResult","pStats"];
-const pst = {part:"A", list:[], i:0, answers:{}, useful:0, met:"", course:""};
+const pst = {mode:"pilot", part:"A", list:[], i:0, answers:{}, useful:0, met:"", course:""};
 function pShow(id){ PCARDS.forEach(c => $(c).classList.toggle("hidden", c !== id)); $("s-pilot").scrollIntoView({block:"start"}); }
 function pShuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function pStartPart(p){ pst.part = p; pst.list = pShuffle(p === "A" ? PILOT_A : PILOT_B); pst.i = 0; pShow("pQuiz"); pRender(); }
 function pRender(){
   const q = pst.list[pst.i];
-  $("pPart").textContent = pst.part === "A" ? "Часть 1 из 2" : "Часть 2 из 2";
+  $("pPart").textContent = pst.mode === "practice" ? t("practice") : pst.part === "A" ? "Часть 1 из 2" : "Часть 2 из 2";
   $("pNum").textContent = (pst.i + 1) + " / " + pst.list.length;
   $("pBar").style.width = (pst.i / pst.list.length * 100) + "%";
   $("pFrom").textContent = q.from; $("pText").textContent = q.text;
   const bb = $("pText"); bb.classList.remove("swap"); void bb.offsetWidth; bb.classList.add("swap");
+  $("pFb").classList.add("hidden"); $("pScam").disabled = $("pSafe").disabled = false;
+}
+function pSignsBox(q){
+  const box = document.createDocumentFragment();
+  if (!q.s){ box.appendChild(el("span", "hint", t("noSigns"))); return box; }
+  const ul = el("ul"); (PSIGNS[q.id] || []).forEach(k => ul.appendChild(el("li", "", t(k))));
+  box.append(el("b", "", t("signs")), ul); return box;
 }
 function pAnswer(v){
-  pst.answers[pst.list[pst.i].id] = v; pst.i++;
+  const q = pst.list[pst.i]; pst.answers[q.id] = v;
+  if (pst.mode === "practice"){
+    const ok = v === q.s, head = $("pFbHead");
+    head.className = ok ? "pok" : "pbad"; head.textContent = (ok ? t("fbOk") : t("fbBad")) + " · " + (q.s ? t("isScam") : t("isSafe"));
+    $("pFbWhy").textContent = q.why; $("pFbSigns").replaceChildren(pSignsBox(q));
+    $("pScam").disabled = $("pSafe").disabled = true;
+    const fb = $("pFb"); fb.classList.remove("hidden"); fb.style.animation = "none"; void fb.offsetWidth; fb.style.animation = "";
+    $("pNext").focus({preventScroll: true});
+    return;
+  }
+  pst.i++;
   if (pst.i < pst.list.length) return pRender();
   pShow(pst.part === "A" ? "pLearn" : "pSurvey");
+}
+$("pNext").onclick = () => { pst.i++; if (pst.i < pst.list.length) return pRender(); pPracticeResult(); };
+function pLevel(right, total){
+  const pct = Math.round(right / total * 100), k = pct >= 90 ? "lvl3" : pct >= 70 ? "lvl2" : "lvl1";
+  $("pLevelHead").textContent = t("level") + ": " + right + " " + t("of") + " " + total + " (" + pct + "%)";
+  $("pLevelText").textContent = t(k);
+}
+function pBuildReview(list){
+  const box = $("pReview"); box.replaceChildren();
+  list.forEach(q => {
+    const ok = pst.answers[q.id] === q.s, it = el("div", "pitem");
+    it.append(el("span", ok ? "pok" : "pbad", (ok ? t("fbOk") : t("fbBad")) + " · " + (q.s ? t("isScam") : t("isSafe"))), el("span", "", "«" + q.text + "»"));
+    const why = el("span", "hint", q.why); why.style.margin = "2px 0 0"; it.appendChild(why);
+    if (q.s){ const sg = el("span", "hint", t("signs") + " " + (PSIGNS[q.id] || []).map(k => t(k)).join("; ")); sg.style.margin = "2px 0 0"; it.appendChild(sg); }
+    box.appendChild(it);
+  });
+}
+function pPracticeResult(){
+  const right = pst.list.reduce((n, q) => n + (pst.answers[q.id] === q.s ? 1 : 0), 0), total = pst.list.length;
+  $("pBeforeL").textContent = t("correct"); $("pBefore").textContent = right + " / " + total;
+  $("pAfterL").textContent = t("mistakes"); $("pAfter").textContent = String(total - right);
+  pLevel(right, total); $("pNote").textContent = ""; $("pSave").textContent = "";
+  $("pCode").classList.add("hidden"); pBuildReview(pst.list); pShow("pResult");
 }
 function pScore(list){ return list.reduce((n, q) => n + (pst.answers[q.id] === q.s ? 1 : 0), 0); }
 function pReset(){
@@ -810,7 +1199,8 @@ function pReset(){
   document.querySelectorAll("#pUseful .btn, #pMet .btn").forEach(b => b.classList.remove("on"));
   $("pFinish").disabled = true;
 }
-$("pStart").onclick = () => { pReset(); pst.course = $("pCourse").value; pStartPart("A"); };
+$("pStart").onclick = () => { pReset(); pst.mode = "pilot"; pst.course = $("pCourse").value; pStartPart("A"); };
+$("pPractice").onclick = () => { pReset(); pst.mode = "practice"; pst.part = "P"; pst.list = pShuffle(PILOT_A.concat(PILOT_B)); pst.i = 0; pShow("pQuiz"); pRender(); };
 $("pScam").onclick = () => pAnswer(1);
 $("pSafe").onclick = () => pAnswer(0);
 $("pPart2").onclick = () => pStartPart("B");
@@ -822,20 +1212,14 @@ $("pUseful").onclick = e => { const b = e.target.closest("button"); if (!b) retu
 $("pMet").onclick = e => { const b = e.target.closest("button"); if (!b) return; pst.met = b.dataset.v; $("pMet").querySelectorAll(".btn").forEach(x => x.classList.toggle("on", x === b)); pCheck(); };
 $("pFinish").onclick = async () => {
   const before = pScore(PILOT_A), after = pScore(PILOT_B);
+  $("pBeforeL").textContent = t("stBefore"); $("pAfterL").textContent = t("stAfter");
   $("pBefore").textContent = before + " / 8"; $("pAfter").textContent = after + " / 8";
+  pLevel(after, 8); $("pCode").classList.remove("hidden");
   $("pNote").textContent = after > before ? "После памятки вы распознали больше сообщений. Отлично!"
     : after === before ? "Результат не изменился. Загляните в разбор ниже."
     : "Во второй части ошибок больше. В разборе ниже объяснено каждое сообщение.";
   $("pCode").textContent = "Код результата: " + before + "-" + after + "-" + pst.useful + (pst.met === "yes" ? "Д" : "Н");
-  const list = $("pReview"); list.replaceChildren();
-  PILOT_A.concat(PILOT_B).forEach(q => {
-    const ok = pst.answers[q.id] === q.s, it = document.createElement("div"); it.className = "pitem";
-    const tag = document.createElement("span"); tag.className = ok ? "pok" : "pbad";
-    tag.textContent = (ok ? "Верно" : "Ошибка") + " · " + (q.s ? "это мошенничество" : "это безопасно");
-    const tx = document.createElement("span"); tx.textContent = "«" + q.text + "»";
-    const why = document.createElement("span"); why.className = "hint"; why.style.margin = "2px 0 0"; why.textContent = q.why;
-    it.append(tag, tx, why); list.appendChild(it);
-  });
+  pBuildReview(PILOT_A.concat(PILOT_B));
   pShow("pResult");
   $("pSave").textContent = "";
   try {
@@ -849,26 +1233,55 @@ $("pFinish").onclick = async () => {
   }
 };
 function pRow(a, b){ const tr = document.createElement("tr"), x = document.createElement("td"), y = document.createElement("td"); x.textContent = a; y.textContent = String(b); tr.append(x, y); return tr; }
+/* Панель организатора: только реальные данные с сервера (GET /api/pilot/stats), никаких примеров и заглушек с цифрами. */
+let lastStats = null;
+const num = v => (typeof v === "number" && isFinite(v)) ? v : 0;
+function pBar(label, val, max, text, color){
+  const r = el("div", "bar"), track = el("div"), fill = el("i");
+  fill.style.width = Math.max(2, Math.min(100, num(val) / max * 100)) + "%"; fill.style.background = color;
+  track.appendChild(fill); r.append(el("em", "", label), track, el("b", "", text)); return r;
+}
+function pRenderStats(d){
+  const box = $("pStatsBody"), h3 = s => { const h = el("h3", "", s); h.style.marginTop = "16px"; return h; };
+  const kpis = el("div", "kpis");
+  [[t("stN"), num(d.n)], [t("stImproved"), num(d.improved_pct) + "%"], [t("stUseful"), num(d.useful_avg)], [t("stMet"), num(d.met_pct) + "%"]]
+    .forEach(([l, v]) => { const k = el("div", "kpi"); k.append(el("span", "", l), el("b", "", String(v))); kpis.appendChild(k); });
+  const growth = Math.round((num(d.after_avg) - num(d.before_avg)) * 10) / 10;
+  const cmp = [pBar(t("stBefore"), d.before_avg, 8, num(d.before_avg) + " / 8", "var(--line2)"), pBar(t("stAfter"), d.after_avg, 8, num(d.after_avg) + " / 8", "var(--primary)")];
+  const gr = el("p", "", t("stGrowth") + ": " + (growth > 0 ? "+" : "") + growth); gr.style.margin = "6px 0 0"; gr.style.fontWeight = "650";
+  const all = PILOT_A.concat(PILOT_B), items = d.items || {};
+  const errs = all.map(q => ({q, wrong: 100 - num(items[q.id])})).filter(x => x.q.id in items && x.wrong > 0).sort((a, b) => b.wrong - a.wrong).slice(0, 5);
+  const errBox = el("div");
+  if (!errs.length) errBox.appendChild(el("p", "hint", t("stNoErr")));
+  errs.forEach(({q, wrong}) => {
+    const e = el("div", "err"); e.append(el("b", "", wrong + "% " + t("stErrOf")), document.createTextNode(" · " + (q.s ? t("isScam") : t("isSafe"))));
+    const tx = el("span", "", "«" + (q.text.length > 110 ? q.text.slice(0, 108) + "…" : q.text) + "»"); tx.style.display = "block";
+    e.appendChild(tx); errBox.appendChild(e);
+  });
+  const parts = [kpis, h3(t("stCmp")), ...cmp, gr, h3(t("stErr")), errBox];
+  const courses = d.courses || {}, cl = t("courseL"), ck = Object.keys(courses).filter(k => k in cl);
+  if (ck.length){ parts.push(h3(t("stCourse"))); ck.forEach(k => parts.push(pBar(cl[k], courses[k], num(d.n) || 1, String(num(courses[k])), "var(--acc)"))); }
+  const det = el("details", "memo"), tb = el("table", "pstat"); tb.style.margin = "0 0 8px";
+  all.forEach(q => tb.appendChild(pRow(q.text.slice(0, 60) + "…", q.id in items ? num(items[q.id]) + "%" : "—")));
+  const wrap = el("div"); wrap.style.padding = "0 14px"; wrap.appendChild(tb);
+  det.append(el("summary", "", t("stItems")), wrap); det.style.marginTop = "16px"; parts.push(det);
+  const note = el("p", "hint", t("stNote")); note.style.margin = "14px 0 0"; parts.push(note);
+  box.replaceChildren(...parts);
+}
 async function pLoadStats(){
   pShow("pStats");
-  const box = $("pStatsBody"), msg = t => { const p = document.createElement("p"); p.className = "hint"; p.textContent = t; box.replaceChildren(p); };
-  msg("Загружаю…");
+  const box = $("pStatsBody"), msg = s => box.replaceChildren(el("p", "hint", s));
+  msg(t("stLoading")); lastStats = null;
   let d;
   try { if (!location.protocol.startsWith("http")) throw 0; const r = await fetch("api/pilot/stats", {cache:"no-store"}); if (!r.ok) throw 0; d = await r.json(); }
-  catch(e){ return msg("Итоги собираются только при запуске через server.py. Здесь их нет: соберите скриншоты с кодами результатов."); }
-  if (!d.n) return msg("Пока никто не прошёл тест.");
-  const t1 = document.createElement("table"); t1.className = "pstat";
-  t1.append(pRow("Участников", d.n), pRow("Средний балл до памятки", d.before_avg + " / 8"), pRow("Средний балл после памятки", d.after_avg + " / 8"),
-    pRow("Улучшили результат", d.improved_pct + "%"), pRow("Полезность приложения (1–5)", d.useful_avg), pRow("Сталкивались с мошенниками", d.met_pct + "%"));
-  const h = document.createElement("h3"); h.style.marginTop = "14px"; h.textContent = "Верных ответов по каждому сообщению";
-  const t2 = document.createElement("table"); t2.className = "pstat";
-  PILOT_A.concat(PILOT_B).forEach(q => t2.appendChild(pRow(q.text.slice(0, 60) + "…", (d.items[q.id] ?? 0) + "%")));
-  box.replaceChildren(t1, h, t2);
+  catch(e){ return msg(t("stNoServer")); }
+  if (!d || !d.n) return msg(t("stEmpty"));
+  lastStats = d; pRenderStats(d);
 }
 $("pStatsBtn").onclick = pLoadStats;
 
 /* ---------- start ---------- */
-showTab(location.hash === "#pilot" || location.hash === "#stats" ? "pilot" : "radar"); applyLang(); setAiMode("off");
+showTab(location.hash === "#stats" ? "pilot" : location.hash.slice(1), true); applyLang(); setAiMode("off");
 if (location.hash === "#stats") pLoadStats();
 
 /* ---------- Установка как приложение (PWA, работает при открытии через server.py по https или localhost) ---------- */

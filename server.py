@@ -102,8 +102,13 @@ def pilot_stats():
     items = {}
     for k, s in key.items():
         got = [r["answers"][k] for r in rows if k in r.get("answers", {})]
-        items[k] = round(100 * sum(1 for g in got if g == s) / len(got)) if got else 0
-    return {"n": n,
+        if got:  # сообщения без ответов не показываем, чтобы не было ложных «0% верных»
+            items[k] = round(100 * sum(1 for g in got if g == s) / len(got))
+    courses = {}
+    for r in rows:
+        c = r.get("course", "")
+        courses[c] = courses.get(c, 0) + 1
+    return {"n": n, "courses": courses,
             "before_avg": round(sum(r["before"] for r in rows) / n, 1),
             "after_avg": round(sum(r["after"] for r in rows) / n, 1),
             "improved_pct": round(100 * sum(1 for r in rows if r["after"] > r["before"]) / n),
