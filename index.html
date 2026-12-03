@@ -86,13 +86,66 @@ a{color:var(--primary);text-underline-offset:3px}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:#101d17;border:1px solid var(--line2);border-bottom:0;border-radius:26px 26px 0 0;padding:10px 16px calc(112px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform var(--t-enter) var(--ease-out);box-shadow:0 -20px 50px rgba(0,0,0,.5)}
 .sheet.open{transform:none}.sheet-bg.open{opacity:1;pointer-events:auto}
 .sheet .grab{width:44px;height:5px;border-radius:9px;background:var(--line2);margin:2px auto 12px}
-.sheet h2{font-size:1.05rem;margin:0 4px 12px}
+.sheet h2{font-size:1.05rem;margin:0 4px}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 .sheet-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .sheet-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:92px;padding:12px 6px;border-radius:18px;border:1px solid var(--line2);background:var(--glass),#13241c;color:var(--text);font:500 .86rem var(--font-b);cursor:pointer;text-align:center;line-height:1.2;transition:transform var(--t-fast) var(--ease-press),border-color var(--t-base)}
 .sheet-grid button svg{width:26px;height:26px;color:var(--primary)}
 .sheet-grid button:active{transform:scale(.96)}
 
+/* Уровень, серия, значки */
+button.side-foot{display:flex;flex-direction:column;gap:10px;width:100%;text-align:left;font:inherit;color:var(--mut);cursor:pointer;transition:border-color var(--t-base)}
+.lvl-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.g-lvl{font:800 1rem var(--font-h);color:var(--primary)}
+.g-xp{font:600 .82rem var(--font-h);color:var(--mut);font-variant-numeric:tabular-nums}
+.g-bar{display:block;height:8px;border-radius:9px;background:#0a1712;border:1px solid var(--line);overflow:hidden}
+.g-bar i{display:block;height:100%;background:var(--primary);transform-origin:left center;transform:scaleX(.02);transition:transform 500ms var(--ease-out)}
+.g-streak{display:inline-flex;align-items:center;gap:5px;font:700 .82rem var(--font-h);color:#fbbf24}
+.g-streak svg{width:16px;height:16px}
+.chip-top{display:none;align-items:center;gap:10px;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid #4a3d16;background:#1a1609;color:#fbbf24;cursor:pointer;font:inherit}
+.chip-top .g-lvl{font-size:.82rem}
+.lvlbox{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#0a1612}
+.lvlbox .g-lvl{font-size:1.15rem}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.bdg{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px dashed var(--line2);border-radius:16px;background:#09140f;opacity:.62}
+.bdg.on{opacity:1;border-style:solid;border-color:#2f6a4c;background:var(--glass),#10241b}
+.bdg .bic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#13241c;color:var(--mut);margin-bottom:4px}
+.bdg.on .bic{background:#163526;color:var(--primary)}
+.bdg .bic svg{width:20px;height:20px}
+.bdg b{font:700 .9rem var(--font-h)}
+.bdg span{font-size:.8rem;color:var(--mut);line-height:1.35}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:60;transform:translate(-50%,16px);opacity:0;pointer-events:none;padding:10px 18px;border-radius:999px;background:#13291f;border:1px solid #3a8a61;color:#fff;font:700 .9rem var(--font-h);box-shadow:0 12px 30px -10px rgba(0,0,0,.7);transition:opacity var(--t-base) var(--ease-out),transform var(--t-base) var(--ease-out);white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* Ссылки в Scam Radar */
+.links{margin-top:14px}
+.lnk{border:1px solid var(--line2);border-radius:14px;padding:10px 12px;margin-top:8px;background:#0a1612}
+.lnk.bad{border-color:color-mix(in srgb,var(--bad) 45%,var(--line2))}
+.lnk.warn{border-color:color-mix(in srgb,var(--warn) 40%,var(--line2))}
+.lnk.ok{border-color:color-mix(in srgb,var(--ok) 40%,var(--line2))}
+.lnk-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.lnk code{font:600 .9rem var(--font-h);overflow-wrap:anywhere;color:var(--text)}
+.lnk ul.flags{margin-top:6px;font-size:.9rem}
+.badge.info{color:var(--mut);background:#13241c}
+/* Схема дня */
+.daily-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.daily-head h2{margin:0}
+.daily-score{font:800 .9rem var(--font-h);color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent);padding:4px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
+.daily h3{margin:10px 0 2px;color:var(--primary)}
+/* О проекте */
+.about-hero{padding:8px 0 22px}
+.about-hero h2{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.05;letter-spacing:-.035em;margin:0 0 12px}
+.about-hero p{color:#b9cdc2;font-size:1.06rem;margin:0;max-width:62ch}
+ul.ticks.ok li::before{background:var(--primary);box-shadow:0 0 0 3px rgba(61,220,132,.15)}
+@media (hover:hover){button.side-foot:hover{border-color:#3a6a52}}
+
 @media (max-width:959px){
+  .chip-top{display:inline-flex;gap:6px;padding:6px 10px;white-space:nowrap;flex:0 0 auto}
+  .top .brand small{display:none}
+  .top .brand{flex:0 1 auto;min-width:0}
+  .brand .bt{white-space:nowrap}
+  .top #lang{display:none}
+  .chip-top .g-lvl{display:none}
+  .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
   .side{display:contents}
   .side>.brand,.side-foot{display:none}
   .main{margin-left:0}
@@ -108,7 +161,7 @@ a{color:var(--primary);text-underline-offset:3px}
   .tabs button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.1}
   .tabs button svg{width:24px;height:24px}
   .tabs button.on{background:radial-gradient(circle at 50% 30%,#1f5a3d,#123527);border-color:#3a8a61;color:var(--primary)}
-  .tabs [data-t="home"],.tabs [data-t="tools"]{display:none}
+  .tabs [data-t="home"],.tabs [data-t="tools"],.tabs [data-t="about"]{display:none}
   .tabs .more{display:flex}
   .tabs .ln{display:none}.tabs .sh{display:block}
 }
@@ -383,9 +436,14 @@ table.grid td.n,table.grid th.n{text-align:right}
     <button data-t="pilot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 12 2 2 4-4"/><path d="M9 7h6"/></svg><span class="ln" data-i18n="tabPilot"></span><span class="sh" data-i18n="navPilot"></span></button>
     <button data-t="uni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><span class="ln" data-i18n="tabUni"></span><span class="sh" data-i18n="navUni"></span></button>
     <button data-t="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="tabTools"></span></button>
+    <button data-t="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg><span data-i18n="tabAbout"></span></button>
     <button class="more" type="button" id="moreBtn" aria-haspopup="dialog" aria-controls="moreSheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span data-i18n="more"></span></button>
   </nav>
-  <div class="side-foot"><b data-i18n="sideTitle"></b><span data-i18n="sideText"></span></div>
+  <button class="side-foot g-chip" type="button">
+    <span class="lvl-row"><span data-i18n="gYour"></span><b class="g-lvl"></b></span>
+    <span class="g-bar"><i></i></span>
+    <span class="lvl-row"><span class="g-xp"></span><span class="g-streak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-4 5-4 7-1-1-2-2-2-4-2 2-3 5-3 9 0 4 3 7 7 7z"/></svg><span></span></span></span>
+  </button>
 </aside>
 <div class="main">
   <header class="top">
@@ -395,7 +453,8 @@ table.grid td.n,table.grid th.n{text-align:right}
     </button>
     <span class="top-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="topNote"></span></span>
     <div class="hdr-right">
-    <button class="btn sec hidden" id="installBtn" data-i18n="install" style="margin:0;min-height:40px;padding:6px 14px"></button>
+      <button class="chip-top g-chip" type="button"><span class="g-streak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-4 5-4 7-1-1-2-2-2-4-2 2-3 5-3 9 0 4 3 7 7 7z"/></svg><span></span></span><b class="g-lvl"></b></button>
+      <button class="btn sec hidden" id="installBtn" data-i18n="install" style="margin:0;min-height:40px;padding:6px 14px"></button>
     <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="ru">RU</button><button data-l="kk">KZ</button><button data-l="en">EN</button></div>
   </div>
   </header>
@@ -427,6 +486,14 @@ table.grid td.n,table.grid th.n{text-align:right}
       <textarea id="homeText" maxlength="4000" style="min-height:90px" data-i18n-ph="radarPh"></textarea>
       <button class="btn" id="homeCheck" data-i18n="check"></button>
     </div>
+    <div class="card daily">
+      <div class="daily-head"><h2 data-i18n="dailyTitle"></h2><span class="daily-score" id="dScore"></span></div>
+      <h3 id="dTitle"></h3>
+      <div class="pbubble" id="dMsg"></div>
+      <ul class="flags" id="dFlags"></ul>
+      <p class="hint" style="margin:10px 0 0" id="dTip"></p>
+      <button class="btn sec" id="dCheck" data-i18n="dailyBtn"></button>
+    </div>
     <div class="grid3 stag" id="pillars"></div>
     <p class="hint" style="margin:-4px 0 14px"><span data-i18n="toolsNote"></span> <button class="linkbtn" id="homeTools" data-i18n="toolsOpen"></button></p>
     <div class="card">
@@ -453,6 +520,13 @@ table.grid td.n,table.grid th.n{text-align:right}
       <h3 data-i18n="signsTitle"></h3>
       <ol class="num" id="signsList"></ol>
       <p class="hint" style="margin:8px 0 0" data-i18n="signsTip"></p>
+    </div>
+    <div class="card" id="achCard">
+      <div class="toolbar"><h2 style="margin:0" data-i18n="achTitle"></h2><span class="g-streak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-4 5-4 7-1-1-2-2-2-4-2 2-3 5-3 9 0 4 3 7 7 7z"/></svg><span></span></span></div>
+      <div class="lvlbox"><div class="lvl-row"><b class="g-lvl"></b><span class="g-xp"></span></div><div class="g-bar"><i></i></div></div>
+      <p class="hint" style="margin:8px 0 0" id="gStats"></p>
+      <div class="badges" id="badgeList"></div>
+      <p class="hint" style="margin:10px 0 0" data-i18n="gNote"></p>
     </div>
     <div class="card">
       <h2 data-i18n="memoTitle"></h2>
@@ -485,6 +559,7 @@ table.grid td.n,table.grid th.n{text-align:right}
         <div id="riskAdvice" style="margin-bottom:6px"></div>
         <h3 id="flagsTitle" style="margin-top:10px"></h3>
         <ul class="flags" id="flagList"></ul>
+        <div class="links hidden" id="linkOut"></div>
         <button class="btn sec hidden" id="deepBtn" data-i18n="deepAI"></button>
         <div class="ai" id="deepOut"></div>
       </div>
@@ -493,6 +568,22 @@ table.grid td.n,table.grid th.n{text-align:right}
       <h3 data-i18n="ifScammed"></h3>
       <ol class="steps" id="stepList"></ol>
     </div>
+  </section>
+
+  <!-- О ПРОЕКТЕ: для жюри и заявки -->
+  <section id="s-about">
+    <div class="about-hero">
+      <h2 data-i18n="abTitle"></h2>
+      <p data-i18n="abLead"></p>
+      <div class="hero-cta"><button class="btn gold" type="button" data-go="radar" data-i18n="heroCheck"></button><button class="btn ghost" type="button" data-go="pilot" data-i18n="heroStart"></button></div>
+    </div>
+    <div class="card"><h2 data-i18n="probTitle"></h2><p style="margin:6px 0 0" id="abProb"></p></div>
+    <div class="card"><h2 data-i18n="abSolT"></h2><ol class="num" id="abSol"></ol></div>
+    <div class="card"><h2 data-i18n="abHowT"></h2><ol class="num" id="abHow"></ol></div>
+    <div class="card"><h2 data-i18n="abDiffT"></h2><ul class="ticks ok" id="abDiff"></ul></div>
+    <div class="card"><h2 data-i18n="pubTitle"></h2><div class="pubstats" id="pubAbout"></div></div>
+    <div class="card"><h2 data-i18n="rollTitle"></h2><ol class="num" id="abRoll"></ol></div>
+    <div class="card"><h2 data-i18n="abTechT"></h2><ul class="flags" id="abTech"></ul></div>
   </section>
 
   <!-- ДОПОЛНИТЕЛЬНЫЕ ИНСТРУМЕНТЫ: AI-юрист и Safe Campus -->
@@ -781,17 +872,20 @@ table.grid td.n,table.grid th.n{text-align:right}
 </div>
 </div>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <!-- «Ещё» на телефоне: разделы, которых нет в нижней панели -->
 <div class="sheet-bg" id="sheetBg"></div>
 <div class="sheet" id="moreSheet" role="dialog" aria-modal="true" aria-labelledby="moreTitle" aria-hidden="true">
   <div class="grab" aria-hidden="true"></div>
-  <h2 id="moreTitle" data-i18n="more"></h2>
+  <div class="sheet-head"><h2 id="moreTitle" data-i18n="more"></h2><div class="lang" role="group" aria-label="Language"><button data-l="ru">RU</button><button data-l="kk">KZ</button><button data-l="en">EN</button></div></div>
   <div class="sheet-grid">
     <button type="button" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="tabHome"></span></button>
     <button type="button" data-go="law"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M7 21h10"/><path d="M5 7h14"/><path d="m5 7-3 7a4 4 0 0 0 6 0z"/><path d="m19 7-3 7a4 4 0 0 0 6 0z"/></svg><span data-i18n="tabLaw"></span></button>
     <button type="button" data-go="campus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="tabCampus"></span></button>
     <button type="button" data-go="curator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18.5 14a6.5 6.5 0 0 1 3 6"/></svg><span data-i18n="uCurator"></span></button>
     <button type="button" data-go="cabinet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span data-i18n="uCabinet"></span></button>
+    <button type="button" data-go="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg><span data-i18n="tabAbout"></span></button>
+    <button type="button" data-go="ach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg><span data-i18n="achTitle"></span></button>
     <button type="button" data-go="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="privShort"></span></button>
   </div>
 </div>
@@ -1115,6 +1209,46 @@ learnLaw:"Rights, official organizations and complaint letters are in the AI Law
 uStudent:"Rollout",uniTitle:"University",uniLead:"For universities: a QR code to share, a rollout plan, the curator workspace and analytics on real results."}
 };
 Object.keys(T4).forEach(l => Object.assign(T[l], T4[l]));
+/* T5: проверка ссылок, схема дня, достижения, «О проекте». Законы — только проверенные (ст. 232-1 УК РК). */
+const T5 = {
+ru:{tabAbout:"О проекте",linksTitle:"Проверка ссылок",
+l_ip:"Вместо имени сайта — IP-адрес",l_puny:"Адрес из похожих символов (punycode или смешанные алфавиты)",l_at:"Символ @ в адресе прячет настоящий сайт",l_sub:"Имя банка или сервиса стоит в начале, а настоящий домен другой",l_brand:"Имя известного бренда в чужом домене",l_look:"Цифры вместо букв имитируют известный бренд",l_short:"Сокращённая ссылка: не видно, куда она ведёт",l_apk:"Ссылка на файл .apk — установка программы",l_tld:"Дешёвая доменная зона, часто у мошенников",l_http:"Нет защищённого соединения (http без s)",l_ok:"Официальный домен",l_none:"Явных признаков подделки нет. Не вводите данные, если не уверены в сайте.",
+lv_bad:"Опасно",lv_warn:"Подозрительно",lv_ok:"Официальный",lv_info:"Неизвестный",
+dailyTitle:"Схема дня",dailyBtn:"Разобрать в Scam Radar",
+daily:[["Фальшивая служба безопасности банка","Здравствуйте, это служба безопасности банка. На ваше имя пытаются оформить кредит. Чтобы отменить заявку, срочно назовите код из SMS.","Банк никогда не спрашивает коды. Положите трубку и позвоните по номеру на карте."],["Аренда карты (дропперство)","Сдай карту в аренду на пару дней, платим 30 000 тг. Прими перевод и скинь дальше. Никому не говори.","Передача карты для чужих переводов — уголовная ответственность по ст. 232-1 УК РК."],["Подработка за лайки","Работа для студентов! Ставь лайки за деньги, от 20 000 тг в день. Для старта внеси 5 000 тг страхового взноса.","Настоящий работодатель не берёт деньги за трудоустройство."],["Угон аккаунта через голосование","Привет! Проголосуй за мою племянницу в конкурсе, тебе придёт код в SMS — скинь его мне, пожалуйста.","Код из SMS — ключ от вашего WhatsApp или Telegram. Не пересылайте его никому."],["Поддельная ссылка банка","Ваш платёж приостановлен. Подтвердите данные карты: https://kaspi.kz.secure-pay.online/login","Настоящий адрес заканчивается на kaspi.kz. Всё, что стоит после него, — чужой сайт."],["Предоплата за квартиру","Сдаю комнату рядом с университетом, недорого. Желающих много, внесите предоплату за бронь 20 000 тг сегодня, ключи отдам завтра.","Не платите вперёд, пока не увидели жильё и хозяина вживую."],["Продажа на OLX","Здравствуйте, хочу купить ваш товар на OLX. Я оплатил, получите оплату по ссылке: http://olx-pay.site/receive","Чтобы получить деньги, не нужно вводить данные карты на сайте по ссылке."],["Обновление ЭЦП","Срок действия вашей ЭЦП истекает. Обновите её по ссылке http://egov-update.top, иначе доступ к eGov будет заблокирован.","Госуслуги — только egov.kz. ЭЦП обновляют в ЦОНе или на egov.kz."],["Программа удалённого доступа","Это поддержка банка. Мы видим подозрительную операцию. Установите AnyDesk и продиктуйте номер, мы всё отменим.","Через AnyDesk мошенник видит ваш экран и коды. Не ставьте программы по просьбе звонящего."],["Друг просит в долг с нового номера","Привет, это я, пишу с нового номера. Срочно нужны деньги, переведи мне до завтра 15 000, верну.","Позвоните другу на старый номер и уточните голосом."]],
+achTitle:"Мои достижения",gYour:"Ваш уровень",gLvl:"Ур.",gDays:"{n} дн.",gBadge:"Новый значок",gLevelUp:"Новый уровень: {n}",gLocked:"Закрыт",gStats:"Проверок: {c} · Верных ответов в тренировке: {r} · Опыт: {x} XP",gNote:"Прогресс хранится только на этом устройстве и никуда не отправляется.",
+b_first:["Первая проверка","Проверить сообщение в Scam Radar"],b_ten:["Детектор","10 проверок в Scam Radar"],b_learn:["Ученик","Открыть раздел «Обучение»"],b_trainer:["Тест пройден","Пройти тренажёр «до и после»"],b_perfect:["Без ошибок","8 из 8 после памятки"],b_streak3:["Серия 3 дня","Заходить 3 дня подряд"],
+abTitle:"ORTAQ Shield: защита студентов от интернет-мошенничества",abLead:"Платформа цифровой безопасности для студентов вузов Казахстана. Направление конкурса ORTAQ 2026 — «Цифровая безопасность»: защита персональных данных и раннее распознавание признаков интернет-мошенничества.",
+abSolT:"Решение",abSol:[["Scam Radar","Проверка сообщения и ссылок за секунду: оценка риска 0–100 и понятные признаки обмана."],["Обучение и тренажёр","7 признаков, памятки и тест «до и после», который измеряет рост знаний."],["Университет","QR-код, кабинет куратора и кабинет вуза со статистикой только на реальных данных."]],
+abHowT:"Как работает Scam Radar",abHow:["Текст проверяется прямо на устройстве и никуда не отправляется.","{r} правил под реальные схемы: коды из SMS, дропперство, подработка за лайки, угон через голосование, eGov и ЭЦП, AnyDesk и другие.","Разбор ссылок: подделки {b} брендов (Kaspi, Halyk, eGov, OLX и др.), сокращённые ссылки, файлы .apk, IP-адреса и punycode.","Итог: оценка риска, список признаков и совет, что делать. По желанию — глубокий анализ ИИ."],
+abDiffT:"Чем отличается",abDiff:["Схемы, актуальные для студентов Казахстана, включая ст. 232-1 УК РК (дропперство)","Работает без регистрации и без интернета (приложение PWA)","Три языка: казахский, русский, английский","Персональные данные не собираются, статистика только суммарная","Эффект измеряется: тест до и после обучения"],
+abTechT:"Технологии",abTech:["Веб-приложение в одном файле, устанавливается на телефон","Сервер на Python: результаты теста, группы кураторов, обращения","Проверка на устройстве, ИИ — только по кнопке","Открытый код на GitHub, хостинг Render"]},
+kk:{tabAbout:"Жоба туралы",linksTitle:"Сілтемелерді тексеру",
+l_ip:"Сайт атының орнына IP-мекенжай",l_puny:"Ұқсас таңбалардан жасалған мекенжай (punycode немесе аралас әліпби)",l_at:"Мекенжайдағы @ таңбасы нағыз сайтты жасырады",l_sub:"Банк не сервис атауы басында тұр, ал нағыз домен басқа",l_brand:"Танымал бренд атауы бөтен доменде",l_look:"Әріптердің орнына сандар танымал брендке ұқсатады",l_short:"Қысқартылған сілтеме: қайда апаратыны көрінбейді",l_apk:".apk файлына сілтеме — бағдарлама орнату",l_tld:"Арзан домен аймағы, алаяқтарда жиі кездеседі",l_http:"Қорғалған байланыс жоқ (s-сіз http)",l_ok:"Ресми домен",l_none:"Жалғандықтың айқын белгілері жоқ. Сайтқа сенімді болмасаңыз, деректерді енгізбеңіз.",
+lv_bad:"Қауіпті",lv_warn:"Күдікті",lv_ok:"Ресми",lv_info:"Белгісіз",
+dailyTitle:"Күн схемасы",dailyBtn:"Scam Radar-да талдау",
+daily:[["Жалған банк қауіпсіздік қызметі","Сәлеметсіз бе, бұл банктің қауіпсіздік қызметі. Сіздің атыңызға несие ресімделуде. Өтінімді тоқтату үшін SMS-кодты шұғыл айтыңыз.","Банк ешқашан код сұрамайды. Тұтқаны қойып, картадағы нөмірге қоңырау шалыңыз."],["Картаны жалға беру (дропперлік)","Картаңды екі күнге жалға бер, 30 000 тг төлейміз. Аударымды қабылдап, әрі қарай жібер. Ешкімге айтпа.","Картаны бөтен аударымдарға беру — ҚР ҚК 232-1-бабы бойынша қылмыстық жауапкершілік."],["Лайк үшін жұмыс","Студенттерге жұмыс! Лайк басып, күніне 20 000 тг табыс. Бастау үшін 5 000 тг жарна төлеңіз.","Нағыз жұмыс беруші жұмысқа орналастыру үшін ақша алмайды."],["Дауыс беру арқылы аккаунтты ұрлау","Сәлем! Байқауда жиеніме дауыс бер, SMS-код келеді — маған жіберші.","SMS-код — WhatsApp не Telegram аккаунтыңыздың кілті. Оны ешкімге жібермеңіз."],["Жалған банк сілтемесі","Төлеміңіз тоқтатылды. Карта деректерін растаңыз: https://kaspi.kz.secure-pay.online/login","Нағыз мекенжай kaspi.kz-пен аяқталады. Одан кейін тұрғанның бәрі — бөтен сайт."],["Пәтерге алдын ала төлем","Университет жанында бөлме беремін, арзан. Сұраушы көп, бүгін пәтерге алдын ала 20 000 тг төлеңіз, кілтті ертең беремін.","Тұрғын үйді және иесін өз көзіңізбен көрмейінше алдын ала төлемеңіз."],["OLX-тегі сауда","Сәлеметсіз бе, OLX-тегі тауарыңызды сатып алғым келеді. Төледім, төлемді алу сілтемесі: http://olx-pay.site/receive","Ақша алу үшін сілтемедегі сайтқа карта деректерін енгізудің қажеті жоқ."],["ЭЦҚ жаңарту","ЭЦҚ мерзімі бітіп жатыр. http://egov-update.top сілтемесі арқылы жаңартыңыз, әйтпесе eGov-қа кіру бұғатталады.","Мемлекеттік қызметтер — тек egov.kz. ЭЦҚ ХҚКО-да немесе egov.kz-те жаңартылады."],["Қашықтан қол жеткізу бағдарламасы","Бұл банктің қолдау қызметі. Күдікті операция байқалды. AnyDesk орнатып, нөмірін айтыңыз, бәрін тоқтатамыз.","AnyDesk арқылы алаяқ экраныңыз бен кодтарды көреді. Қоңырау шалушының өтінішімен бағдарлама орнатпаңыз."],["Дос жаңа нөмірден қарыз сұрайды","Сәлем, бұл менмін, жаңа нөмірден жазып тұрмын. Шұғыл қарызға бер, ертеңге дейін 15 000 салып жібер, қайтарамын.","Досыңыздың ескі нөміріне қоңырау шалып, нақтылаңыз."]],
+achTitle:"Жетістіктерім",gYour:"Деңгейіңіз",gLvl:"Деңг.",gDays:"{n} күн",gBadge:"Жаңа белгі",gLevelUp:"Жаңа деңгей: {n}",gLocked:"Жабық",gStats:"Тексеру: {c} · Жаттығудағы дұрыс жауап: {r} · Тәжірибе: {x} XP",gNote:"Прогресс тек осы құрылғыда сақталады және ешқайда жіберілмейді.",
+b_first:["Алғашқы тексеру","Scam Radar-да хабарламаны тексеру"],b_ten:["Детектор","Scam Radar-да 10 тексеру"],b_learn:["Оқушы","«Оқу» бөлімін ашу"],b_trainer:["Тест өтілді","«Дейін және кейін» жаттықтырғышынан өту"],b_perfect:["Қатесіз","Жаднамадан кейін 8/8"],b_streak3:["3 күн қатарынан","3 күн қатарынан кіру"],
+abTitle:"ORTAQ Shield: студенттерді интернет-алаяқтықтан қорғау",abLead:"Қазақстан ЖОО студенттеріне арналған цифрлық қауіпсіздік платформасы. ORTAQ 2026 байқауының бағыты — «Цифрлық қауіпсіздік»: дербес деректерді қорғау және интернет-алаяқтық белгілерін ерте тану.",
+abSolT:"Шешім",abSol:[["Scam Radar","Хабарлама мен сілтемелерді бір секундта тексеру: 0–100 тәуекел бағасы және алдаудың түсінікті белгілері."],["Оқу және жаттықтырғыш","7 белгі, жаднамалар және білімнің өсуін өлшейтін «дейін және кейін» тесті."],["Университет","QR-код, куратор кабинеті және тек нақты деректер бойынша статистикасы бар ЖОО кабинеті."]],
+abHowT:"Scam Radar қалай жұмыс істейді",abHow:["Мәтін құрылғының өзінде тексеріледі және ешқайда жіберілмейді.","Нақты схемаларға арналған {r} ереже: SMS-кодтар, дропперлік, лайк үшін жұмыс, дауыс беру арқылы ұрлау, eGov және ЭЦҚ, AnyDesk және басқалары.","Сілтемелерді талдау: {b} брендтің жалған нұсқалары (Kaspi, Halyk, eGov, OLX т.б.), қысқартылған сілтемелер, .apk файлдары, IP-мекенжайлар және punycode.","Нәтиже: тәуекел бағасы, белгілер тізімі және не істеу керек деген кеңес. Қаласаңыз — ИИ терең талдауы."],
+abDiffT:"Айырмашылығы",abDiff:["Қазақстан студенттері үшін өзекті схемалар, оның ішінде ҚР ҚК 232-1-бабы (дропперлік)","Тіркеусіз және интернетсіз жұмыс істейді (PWA қосымшасы)","Үш тіл: қазақ, орыс, ағылшын","Дербес деректер жиналмайды, статистика тек жиынтық","Әсері өлшенеді: оқуға дейін және кейін тест"],
+abTechT:"Технологиялар",abTech:["Бір файлдағы веб-қосымша, телефонға орнатылады","Python сервері: тест нәтижелері, куратор топтары, өтініштер","Тексеру құрылғыда, ИИ — тек батырма арқылы","GitHub-та ашық код, Render хостингі"]},
+en:{tabAbout:"About",linksTitle:"Link check",
+l_ip:"An IP address instead of a site name",l_puny:"Address made of look-alike characters (punycode or mixed alphabets)",l_at:"An @ in the address hides the real site",l_sub:"A bank or service name comes first, but the real domain is different",l_brand:"A well-known brand name on someone else's domain",l_look:"Digits instead of letters imitate a well-known brand",l_short:"Shortened link: you cannot see where it leads",l_apk:"Link to an .apk file, an app install",l_tld:"Cheap domain zone often used by scammers",l_http:"No secure connection (http without s)",l_ok:"Official domain",l_none:"No clear signs of a fake. Do not enter data unless you trust the site.",
+lv_bad:"Dangerous",lv_warn:"Suspicious",lv_ok:"Official",lv_info:"Unknown",
+dailyTitle:"Scheme of the day",dailyBtn:"Analyse in Scam Radar",
+daily:[["Fake bank security service","Hello, this is the bank security service. A loan has been requested in your name. To cancel it, tell us the SMS code immediately.","Banks never ask for codes. Hang up and call the number on your card."],["Card rental (money mule)","Rent out your card for two days, we pay 30,000 KZT. Just receive a transfer and send it on. Don't tell anyone.","Letting others use your card for transfers is a criminal offence under Article 232-1 of the Criminal Code of Kazakhstan."],["Paid likes job","Job for students! Likes for money, from 20,000 KZT per day. Pay a 5,000 KZT starter fee to begin.","A real employer never charges you to get a job."],["Account theft via voting","Hi! Vote for my niece in a contest, you'll get an SMS code — please send it to me.","The SMS code is the key to your WhatsApp or Telegram. Never forward it."],["Fake bank link","Your payment is on hold. Confirm your card details: https://kaspi.kz.secure-pay.online/login","The real address ends with kaspi.kz. Anything after it is someone else's site."],["Rent deposit","Room for rent near the university, cheap. Lots of interest, pay a deposit to book it today (20,000 KZT), keys tomorrow.","Never pay upfront until you have seen the place and the owner in person."],["OLX sale","Hi, I want to buy your item on OLX. I've paid, receive the payment via link: http://olx-pay.site/receive","You never need to enter card details on a linked site to receive money."],["Digital signature update","Your eGov digital signature is expiring. Update it at http://egov-update.top or your eGov access will be blocked.","Government services are only on egov.kz. Signatures are renewed at a public service centre or on egov.kz."],["Remote access app","This is bank support. We see a suspicious transaction. Install AnyDesk and tell us the ID, we will cancel it.","With AnyDesk a scammer sees your screen and codes. Never install apps a caller asks for."],["Friend asks for money from a new number","Hi, it's me, writing from a new number. Urgent — please lend me 15,000 until tomorrow, I'll pay you back.","Call your friend on their old number and check."]],
+achTitle:"My achievements",gYour:"Your level",gLvl:"Lv.",gDays:"{n} d",gBadge:"New badge",gLevelUp:"Level up: {n}",gLocked:"Locked",gStats:"Checks: {c} · Correct practice answers: {r} · Experience: {x} XP",gNote:"Progress is stored only on this device and is not sent anywhere.",
+b_first:["First check","Check a message in Scam Radar"],b_ten:["Detector","10 checks in Scam Radar"],b_learn:["Learner","Open the Learn section"],b_trainer:["Quiz done","Complete the before/after trainer"],b_perfect:["Flawless","8 of 8 after the guide"],b_streak3:["3-day streak","Visit 3 days in a row"],
+abTitle:"ORTAQ Shield: protecting students from online fraud",abLead:"A digital safety platform for university students in Kazakhstan. ORTAQ 2026 track: “Digital safety” — protecting personal data and spotting the early signs of online fraud.",
+abSolT:"Solution",abSol:[["Scam Radar","Checks a message and its links in a second: a 0–100 risk score and clear signs of deception."],["Learning and trainer","7 signs, guides and a before/after quiz that measures knowledge growth."],["University","QR code, curator workspace and a university workspace with statistics from real data only."]],
+abHowT:"How Scam Radar works",abHow:["Text is checked on the device and is not sent anywhere.","{r} rules for real schemes: SMS codes, money mules, paid-likes jobs, account theft via voting, eGov and digital signatures, AnyDesk and more.","Link analysis: fakes of {b} brands (Kaspi, Halyk, eGov, OLX and others), shortened links, .apk files, IP addresses and punycode.","Result: a risk score, the list of signs and advice on what to do. Optional deep AI analysis."],
+abDiffT:"What makes it different",abDiff:["Schemes relevant to students in Kazakhstan, including Article 232-1 of the Criminal Code (money mules)","Works without registration and offline (PWA)","Three languages: Kazakh, Russian, English","No personal data collected; aggregated statistics only","Impact is measured: a quiz before and after training"],
+abTechT:"Technology",abTech:["A single-file web app that installs on a phone","Python server: quiz results, curator groups, reports","Checks run on the device; AI only on request","Open source on GitHub, hosted on Render"]}
+};
+Object.keys(T5).forEach(l => Object.assign(T[l], T5[l]));
 let lang = "ru";
 const t = k => (T[lang] && T[lang][k] !== undefined) ? T[lang][k] : T.ru[k];
 const $ = id => document.getElementById(id);
@@ -1125,7 +1259,7 @@ function applyLang(){
   document.documentElement.lang = lang === "kk" ? "kk" : lang;
   document.querySelectorAll("[data-i18n]").forEach(e => e.textContent = t(e.dataset.i18n));
   document.querySelectorAll("[data-i18n-ph]").forEach(e => e.placeholder = t(e.dataset.i18nPh));
-  document.querySelectorAll("#lang button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
   const dt = $("docType"); dt.options[0].textContent = t("docPolice"); dt.options[1].textContent = t("docBank"); dt.options[2].textContent = t("docClaim");
   fillChips("lawChips", t("topics"), q => { $("lawQ").value = q; });
   fillChips("exChips", EX.map(e => e[lang] || e.ru), q => { $("scamText").value = q; });
@@ -1144,7 +1278,7 @@ function applyLang(){
   renderStatic();
   renderMy(); renderGroups(); fillList("curSteps", t("curSteps"), s => el("li", "", s));
   if (cabData) renderCabinet();
-  renderPublic();
+  renderPublic(); renderDaily(); renderGame(); renderAbout();
   if (pst.mode === "pilot" && !$("certOut").classList.contains("hidden")) makeCert();
 }
 function fillSelect(id, pairs){
@@ -1224,7 +1358,7 @@ function fillChips(id, items, onPick){
   const box = $(id); box.replaceChildren();
   items.forEach(x => { const c = document.createElement("button"); c.className = "chip"; c.textContent = x.length > 70 ? x.slice(0, 68) + "…" : x; c.onclick = () => onPick(x); box.appendChild(c); });
 }
-$("lang").onclick = e => { const b = e.target.closest("button"); if (b) { lang = b.dataset.l; applyLang(); } };
+document.querySelectorAll(".lang").forEach(g => g.onclick = e => { const b = e.target.closest("button"); if (b) { lang = b.dataset.l; applyLang(); } });
 $("tabs").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.id === "moreBtn") return openSheet(true); showTab(b.dataset.t); };
 /* Лист «Ещё» (телефон): Главная, инструменты, кабинеты, принципы данных */
 function openSheet(on){
@@ -1237,20 +1371,21 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && $("moreShe
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-go]"); if (!b) return;
   openSheet(false);
+  if (b.dataset.go === "ach"){ showTab("learn"); $("achCard").scrollIntoView({block: "start"}); return; }
   if (b.dataset.go === "privacy"){ showTab("uni"); $("privacy").scrollIntoView({block: "start"}); } else showTab(b.dataset.go);
 });
 /* Вкладки. Главное меню — цифровая безопасность: Главная, Scam Radar, Обучение, Тренажёр, Университет.
    Дополнительные инструменты (s-tools): AI-юрист и Safe Campus. Куратор и кабинет вуза — подвкладки «Университета».
    Хэш → [раздел, подвкладка]. Старые ссылки #law, #campus, #stats продолжают работать. */
 const SUBS = {uni: ["uni", "student"], curator: ["uni", "curator"], cabinet: ["uni", "cabinet"], tools: ["tools", "law"], law: ["tools", "law"], campus: ["tools", "campus"]};
-const TABS = ["home", "radar", "learn", "pilot"].concat(Object.keys(SUBS));
+const TABS = ["home", "radar", "learn", "pilot", "about"].concat(Object.keys(SUBS));
 function showTab(n, keepHash){
   if (n === "stats") n = "cabinet";
   if (n === "privacy") n = "uni";
   if (!TABS.includes(n)) n = "home";
   const [top, sub] = SUBS[n] || [n, null];
   document.querySelectorAll("#tabs button[data-t]").forEach(x => { x.classList.toggle("on", x.dataset.t === top); x.setAttribute("aria-current", x.dataset.t === top ? "page" : "false"); });
-  $("moreBtn").classList.toggle("on", top === "home" || top === "tools");
+  $("moreBtn").classList.toggle("on", top === "home" || top === "tools" || top === "about");
   document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === "s-" + top));
   if (sub){
     const sec = $("s-" + top);
@@ -1260,7 +1395,8 @@ function showTab(n, keepHash){
     if (sub === "campus") renderCampus();
     if (sub === "cabinet") cabOpen();
   }
-  if (top === "home" || top === "learn") loadPublic();
+  if (top === "home" || top === "learn" || top === "about") loadPublic();
+  if (top === "learn") award("learn");
   if (!keepHash && location.hash !== "#" + n){ try { history.replaceState(null, "", "#" + n); } catch(e){} }
   window.scrollTo(0, 0);
 }
@@ -1297,7 +1433,7 @@ async function loadPublic(){
   pubAt = Date.now(); renderPublic();
 }
 function renderPublic(){
-  ["pubHome", "pubLearn"].forEach(id => {
+  ["pubHome", "pubLearn", "pubAbout"].forEach(id => {
     const box = $(id), d = pubData;
     if (!d){ box.replaceChildren(el("p", "hint", t("stLoading"))); return; }
     if (d.off || typeof d.n !== "number"){ box.replaceChildren(el("p", "hint", t("pubOff"))); return; }
@@ -1353,9 +1489,123 @@ const RULES = [
 RULES.forEach(r => { r.re = new RegExp(r.re.source.replace(/\\w/g, "[\\p{L}\\d_]"), "iu"); });
 let lastScan = null;
 function scan(text){
-  const hits = RULES.filter(r => r.re.test(text));
-  const score = Math.min(100, hits.reduce((s, r) => s + r.w, 0));
-  return {score, keys: hits.map(h => h.k), text};
+  const links = checkLinks(text), allOff = links.length && links.every(l => l.v === "ok");
+  const hits = RULES.filter(r => r.re.test(text) && !(allOff && r.k === "f_link")); // ссылка на официальный сайт сама по себе не признак
+  const score = Math.min(100, hits.reduce((s, r) => s + r.w, 0) + links.reduce((s, l) => s + l.w, 0));
+  return {score, keys: hits.map(h => h.k), links, text};
+}
+
+/* ---------- Проверка ссылок: разбор адреса без перехода по нему ----------
+   Официальные домены — только проверенные адреса. Подделка: имя бренда в чужом домене,
+   «kaspi.kz.что-то.com», цифры вместо букв, punycode, IP вместо имени, @ в адресе. */
+const OFFICIAL = ["kaspi.kz","halykbank.kz","homebank.kz","jusan.kz","forte.kz","fortebank.com","bcc.kz","egov.kz","gov.kz","olx.kz","kolesa.kz","krisha.kz","kazpost.kz","beeline.kz","kcell.kz","tele2.kz","aues.kz","adilet.zan.kz","t.me","telegram.org","whatsapp.com","instagram.com","google.com","youtube.com","ortaq-shield.onrender.com"];
+const BRANDS = ["kaspi","halyk","homebank","jusan","forte","egov","olx","kolesa","krisha","kazpost","beeline","kcell","telegram","whatsapp","instagram"];
+const SHORT = ["bit.ly","tinyurl.com","cutt.ly","clck.ru","t.co","goo.gl","is.gd","rb.gy","vk.cc","u.to","goo.su","t.ly","shorturl.at","tiny.cc"];
+const BAD_TLD = ["xyz","top","click","site","online","icu","live","shop","store","buzz","rest","cfd","sbs","monster","win","loan","work","info"];
+function checkLinks(text){
+  const re = /\b((?:https?:\/\/)?(?:[a-z0-9а-яё-]+\.)+(?:[a-z]{2,}|xn--[a-z0-9-]+|рф)|https?:\/\/\d{1,3}(?:\.\d{1,3}){3})(?::\d+)?(\/[^\s«»"'<>]*)?/gi, out = [], seen = new Set();
+  let m;
+  while ((m = re.exec(text)) && out.length < 5){
+    const raw = m[0].replace(/[.,;:!?)]+$/, ""), pre = text.slice(Math.max(0, m.index - 1), m.index);
+    if (pre === "@") continue; // часть почты
+    let host = m[1].replace(/^https?:\/\//i, "").toLowerCase();
+    if (!/[a-zа-я]{2,}$|^\d/.test(host.split(".").pop()) || seen.has(host)) continue;
+    if (!/^https?:/i.test(raw) && /^(txt|pdf|docx?|xlsx?|pptx?|jpe?g|png|gif|mp[34]|zip|rar|html?|js|py)$/.test(host.split(".").pop())) continue; // имя файла, не сайт
+    seen.add(host);
+    const r = [], path = (m[2] || "").toLowerCase(), tld = host.split(".").pop();
+    const off = OFFICIAL.some(d => host === d || host.endsWith("." + d));
+    const base = host.replace(/0/g, "o").replace(/3/g, "e").replace(/5/g, "s").replace(/rn/g, "m");
+    const norms = [base.replace(/1/g, "l"), base.replace(/1/g, "i"), base.replace(/l/g, "i").replace(/1/g, "i")];
+    const brand = BRANDS.find(b => host.includes(b)), look = !brand && BRANDS.find(b => norms.some(n => n.includes(b)));
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) r.push(["l_ip", 25]);
+    if (/xn--/.test(host) || /[а-яё]/.test(host) && /[a-z]/.test(host)) r.push(["l_puny", 30]);
+    if (/@/.test(raw.replace(/^https?:\/\//i, "").split("/")[0])) r.push(["l_at", 25]);
+    if (!off && brand) r.push([/\.kz\./.test(host) || host.split(".").length > 2 ? "l_sub" : "l_brand", 35]);
+    if (!off && look) r.push(["l_look", 35]);
+    if (SHORT.some(d => host === d)) r.push(["l_short", 10]);
+    if (/\.apk(\?|$)/.test(path)) r.push(["l_apk", 10]);
+    if (!off && BAD_TLD.includes(tld)) r.push(["l_tld", 10]);
+    if (/^http:\/\//i.test(raw) && !off) r.push(["l_http", 5]);
+    const w = r.reduce((s, x) => s + x[1], 0);
+    out.push({host, off, keys: r.map(x => x[0]), w, v: off && !r.length ? "ok" : w >= 25 ? "bad" : r.length ? "warn" : "info"});
+  }
+  return out;
+}
+function renderLinks(s){
+  const box = $("linkOut"); box.replaceChildren();
+  if (!s.links || !s.links.length){ box.classList.add("hidden"); return; }
+  box.classList.remove("hidden");
+  box.appendChild(el("h3", "", t("linksTitle")));
+  s.links.forEach(l => {
+    const row = el("div", "lnk " + l.v), top = el("div", "lnk-top");
+    top.append(el("code", "", l.host), el("span", "badge " + ({bad:"high", warn:"mid", ok:"low", info:"info"}[l.v]), t("lv_" + l.v)));
+    row.appendChild(top);
+    const ul = el("ul", "flags");
+    (l.keys.length ? l.keys : [l.off ? "l_ok" : "l_none"]).forEach(k => ul.appendChild(el("li", "", t(k))));
+    row.appendChild(ul); box.appendChild(row);
+  });
+}
+
+/* ---------- Схема дня: новая реальная схема каждый день (по дате Алматы) ---------- */
+function dayKey(off){ const d = new Date(Date.now() + 5 * 3600e3 - (off || 0) * 864e5); return d.toISOString().slice(0, 10); }
+function dailyIdx(){ return Math.floor((Date.now() + 5 * 3600e3) / 864e5) % t("daily").length; }
+function renderDaily(){
+  const [title, msg, tip] = t("daily")[dailyIdx()], s = scan(msg);
+  $("dTitle").textContent = title; $("dMsg").textContent = msg; $("dTip").textContent = tip;
+  $("dScore").textContent = s.score + " / 100";
+  fillList("dFlags", s.keys.slice(0, 3).concat(s.links.flatMap(l => l.keys).slice(0, 1)), k => el("li", "", t(k)));
+}
+$("dCheck").onclick = () => { $("scamText").value = t("daily")[dailyIdx()][1]; showTab("radar"); $("checkBtn").click(); award("daily"); };
+
+/* ---------- Игровые элементы: опыт, уровень, серия дней, значки. Хранятся только на этом устройстве. ---------- */
+const GKEY = "ortaq_game_v1", LVL = 100;
+let G = (() => { try { return Object.assign({xp:0, streak:0, last:"", checks:0, right:0, badges:[], once:{}}, JSON.parse(localStorage.getItem(GKEY) || "{}")); } catch(e){ return {xp:0, streak:0, last:"", checks:0, right:0, badges:[], once:{}}; } })();
+const BADGES = [["first", "M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"], ["ten", "M3 12h4l3-8 4 16 3-8h4"], ["learn", "M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"], ["trainer", "M5 3h14v18H5zM9 12l2 2 4-4"], ["perfect", "M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"], ["streak3", "M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-4 5-4 7-1-1-2-2-2-4-2 2-3 5-3 9 0 4 3 7 7 7z"]];
+function gSave(){ try { localStorage.setItem(GKEY, JSON.stringify(G)); } catch(e){} }
+function toast(msg){
+  const tb = $("toast"); tb.textContent = msg; tb.classList.remove("show"); void tb.offsetWidth; tb.classList.add("show");
+  clearTimeout(toast.h); toast.h = setTimeout(() => tb.classList.remove("show"), 2200);
+}
+function award(ev, extra){
+  const today = dayKey(), gain = {check:5, right:10, trainer:50, learn:20, daily:15}[ev] || 0;
+  if (G.last !== today){ G.streak = G.last === dayKey(1) ? G.streak + 1 : 1; G.last = today; G.once.checkXp = 0; }
+  let add = gain;
+  if (ev === "check"){ G.checks++; G.once.checkXp = (G.once.checkXp || 0) + gain; if (G.once.checkXp > 50) add = 0; }
+  if (ev === "right") G.right++;
+  if (ev === "learn"){ if (G.once.learn) add = 0; G.once.learn = 1; }
+  if (ev === "daily"){ if (G.once.daily === today) add = 0; G.once.daily = today; }
+  const lvl0 = Math.floor(G.xp / LVL); G.xp += add;
+  const want = {first: G.checks >= 1, ten: G.checks >= 10, learn: !!G.once.learn, trainer: ev === "trainer" || G.badges.includes("trainer"), perfect: (extra && extra.after === 8) || G.badges.includes("perfect"), streak3: G.streak >= 3};
+  const fresh = BADGES.map(b => b[0]).filter(k => want[k] && !G.badges.includes(k));
+  G.badges = G.badges.concat(fresh); gSave(); renderGame();
+  if (fresh.length) toast(t("gBadge") + ": " + t("b_" + fresh[0])[0]);
+  else if (Math.floor(G.xp / LVL) > lvl0) toast(t("gLevelUp").replace("{n}", Math.floor(G.xp / LVL) + 1));
+  else if (add) toast("+" + add + " XP");
+}
+function renderGame(){
+  const lvl = Math.floor(G.xp / LVL) + 1, cur = G.xp % LVL, alive = G.last === dayKey() || G.last === dayKey(1), st = alive ? G.streak : 0;
+  document.querySelectorAll(".g-lvl").forEach(e => e.textContent = t("gLvl") + " " + lvl);
+  document.querySelectorAll(".g-xp").forEach(e => e.textContent = cur + " / " + LVL + " XP");
+  document.querySelectorAll(".g-bar i").forEach(e => e.style.transform = "scaleX(" + Math.max(.02, cur / LVL) + ")");
+  document.querySelectorAll(".g-streak span").forEach(e => e.textContent = t("gDays").replace("{n}", st));
+  fillList("badgeList", BADGES, ([k, d]) => {
+    const on = G.badges.includes(k), b = el("div", "bdg" + (on ? " on" : "")), ic = el("span", "bic");
+    ic.appendChild(svgEl("svg", {viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true"})).appendChild(svgEl("path", {d}));
+    const [name, desc] = t("b_" + k);
+    b.append(ic, el("b", "", name), el("span", "", on ? desc : t("gLocked") + " · " + desc)); return b;
+  });
+  $("gStats").textContent = t("gStats").replace("{c}", G.checks).replace("{r}", G.right).replace("{x}", G.xp);
+}
+document.querySelectorAll(".g-chip").forEach(b => b.onclick = () => { showTab("learn"); $("achCard").scrollIntoView({block: "start"}); });
+
+/* ---------- О проекте (для жюри): живые цифры из кода и сервера ---------- */
+function renderAbout(){
+  fillList("abSol", t("abSol"), ([h, d]) => { const li = el("li"); li.append(el("b", "", h), el("span", "", d)); return li; });
+  fillList("abHow", t("abHow").map(s => s.replace("{r}", RULES.length).replace("{b}", BRANDS.length)), s => el("li", "", s));
+  fillList("abDiff", t("abDiff"), s => el("li", "", s));
+  fillList("abRoll", t("roll"), ([h, d]) => { const li = el("li"); li.append(el("b", "", h), el("span", "", d)); return li; });
+  fillList("abTech", t("abTech"), s => el("li", "", s));
+  $("abProb").textContent = t("probText");
 }
 function renderScan(s){
   const lvl = s.score >= 55 ? "High" : s.score >= 25 ? "Mid" : "Low";
@@ -1369,10 +1619,11 @@ function renderScan(s){
   const ul = $("flagList"); ul.replaceChildren();
   if (!s.keys.length){ const li = document.createElement("li"); li.textContent = t("noFlags"); ul.appendChild(li); }
   s.keys.forEach(k => { const li = document.createElement("li"); li.textContent = t(k); ul.appendChild(li); });
+  renderLinks(s);
 }
 $("checkBtn").onclick = () => {
   const v = $("scamText").value.trim(); if (!v) return;
-  lastScan = scan(v); renderScan(lastScan); $("deepOut").classList.remove("show");
+  lastScan = scan(v); renderScan(lastScan); $("deepOut").classList.remove("show"); award("check");
   const out = $("radarOut"); out.classList.remove("reveal"); void out.offsetWidth; out.classList.add("reveal");
 };
 
@@ -1890,6 +2141,7 @@ function pAnswer(v){
   const q = pst.list[pst.i]; pst.answers[q.id] = v;
   if (pst.mode === "practice"){
     const ok = v === q.s, head = $("pFbHead");
+    if (ok) award("right");
     head.className = ok ? "pok" : "pbad"; head.textContent = (ok ? t("fbOk") : t("fbBad")) + " · " + (q.s ? t("isScam") : t("isSafe"));
     $("pFbWhy").textContent = q.why; $("pFbSigns").replaceChildren(pSignsBox(q));
     $("pScam").disabled = $("pSafe").disabled = true;
@@ -1944,6 +2196,7 @@ $("pFinish").onclick = async () => {
   const before = pScore(PILOT_A), after = pScore(PILOT_B);
   $("pBeforeL").textContent = t("stBefore"); $("pAfterL").textContent = t("stAfter");
   $("pBefore").textContent = before + " / 8"; $("pAfter").textContent = after + " / 8";
+  award("trainer", {after});
   pLevel(after, 8); $("pCode").classList.remove("hidden");
   pst.after = after; $("certBox").classList.remove("hidden"); $("certOut").classList.add("hidden");
   $("pNote").textContent = after > before ? "После памятки вы распознали больше сообщений. Отлично!"
