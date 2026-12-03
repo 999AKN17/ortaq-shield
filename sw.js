@@ -1,5 +1,5 @@
 // ORTAQ Shield: офлайн-кэш. При изменении файлов поднимите номер версии.
-const CACHE = "ortaq-v1";
+const CACHE = "ortaq-v2";
 const FILES = ["./", "index.html", "map.png", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {

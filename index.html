@@ -7,108 +7,216 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1020" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ORTAQ Shield">
 <style>
-:root{--bg:#0b1220;--card:#121c31;--card2:#18243d;--line:#243252;--text:#e8eefc;--mut:#93a2c4;--acc:#2dd4bf;--acc2:#38bdf8;--ok:#34d399;--warn:#fbbf24;--bad:#f87171}
+/* Дизайн-система (UI UX Pro Max: «Trust & Authority», Minimalism & Swiss).
+   Светлая тема по умолчанию, тёмная по настройке телефона. Тёмно-синий — доверие, золото — только акцент.
+   Шрифты: Golos Text (заголовки) и Source Sans 3 (текст) — оба с казахской кириллицей.
+   Движение (Design Motion Principles, мобильное приложение: Jakub — основной, Emil — второй):
+   только transform/opacity/filter, 120–320 мс, свои кривые, без циклов, reduced-motion обязателен. */
+:root{
+  --bg:#f6f8fb; --card:#ffffff; --card2:#f1f4f9; --field:#ffffff; --note:#eef2f8;
+  --line:#e2e8f0; --line2:#cbd5e1; --text:#0b1424; --mut:#4b5a70;
+  --primary:#1e3a8a; --primary-h:#1a3278; --on-primary:#ffffff;
+  --acc:#a16207; --acc-soft:#fdf3dc;
+  --ok:#15803d; --warn:#b45309; --bad:#c62828;
+  --ring:#2563eb;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 1px 1px rgba(15,23,42,.04);
+  --font-h:"Golos Text","Segoe UI",system-ui,sans-serif;
+  --font-b:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-press:cubic-bezier(.3,.7,.4,1);
+  --t-fast:120ms; --t-base:200ms; --t-enter:300ms;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a1020; --card:#111a2e; --card2:#16213a; --field:#0d1528; --note:#131d33;
+  --line:#1f2b45; --line2:#2c3b5c; --text:#e6ecf5; --mut:#9aa8bf;
+  --primary:#3b6fe0; --primary-h:#4a7cf0; --on-primary:#ffffff;
+  --acc:#e0b04a; --acc-soft:#2a2414;
+  --ok:#4ade80; --warn:#fbbf24; --bad:#f87171; --ring:#7aa2ff;
+  --shadow:none; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a1020; --card:#111a2e; --card2:#16213a; --field:#0d1528; --note:#131d33;
+  --line:#1f2b45; --line2:#2c3b5c; --text:#e6ecf5; --mut:#9aa8bf;
+  --primary:#3b6fe0; --primary-h:#4a7cf0; --on-primary:#ffffff;
+  --acc:#e0b04a; --acc-soft:#2a2414;
+  --ok:#4ade80; --warn:#fbbf24; --bad:#f87171; --ring:#7aa2ff;
+  --shadow:none; color-scheme:dark}
+
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:880px;margin:0 auto;padding:14px 14px 60px}
-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#06222a;font-weight:800}
-.brand h1{margin:0;font-size:18px;line-height:1.1}
-.brand small{color:var(--mut);font-size:12px}
-.lang{display:flex;gap:4px}
-.lang button{background:var(--card);border:1px solid var(--line);color:var(--mut);padding:6px 10px;border-radius:9px;font-weight:600;cursor:pointer}
-.lang button.on{color:#06222a;background:var(--acc);border-color:var(--acc)}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin:8px 0 14px;padding-bottom:2px}
-.tabs button{flex:1 0 auto;background:var(--card);border:1px solid var(--line);color:var(--mut);padding:10px 14px;border-radius:12px;font-weight:600;cursor:pointer;white-space:nowrap}
-.tabs button.on{color:var(--text);border-color:var(--acc);background:var(--card2)}
-@media(max-width:560px){.tabs{gap:4px}.tabs button{padding:9px 8px;font-size:13px}}
-.note{background:#1a2440;border:1px dashed var(--line);color:var(--mut);padding:8px 12px;border-radius:10px;font-size:12.5px;margin-bottom:12px}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--font-b);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:860px;margin:0 auto;padding-block:16px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-h);text-wrap:balance;letter-spacing:-.01em}
+h2{margin:0 0 4px;font-size:1.25rem;line-height:1.25;font-weight:700}
+h3{margin:0 0 8px;font-size:1rem;line-height:1.3;font-weight:650}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px;border-radius:6px}
+
+/* Шапка */
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--primary);display:grid;place-items:center;flex:0 0 auto}
+.logo svg{width:24px;height:24px}
+.brand h1{margin:0;font-size:1.15rem;line-height:1.15;font-weight:750}
+.brand small{color:var(--mut);font-size:.8rem}
+.hdr-right{display:flex;align-items:center;gap:8px}
+.lang{display:flex;gap:2px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:3px}
+.lang button{min-width:44px;min-height:36px;background:transparent;border:0;color:var(--mut);padding:6px 10px;border-radius:9px;font:600 .85rem var(--font-b);cursor:pointer;transition:background-color var(--t-base) var(--ease-out),color var(--t-base) var(--ease-out)}
+.lang button.on{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+
+/* Вкладки: сегментированный переключатель с иконками */
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 14px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:4px}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;background:transparent;border:0;color:var(--mut);padding:8px 4px;border-radius:10px;font:600 .82rem var(--font-b);cursor:pointer;min-width:0;transition:background-color var(--t-base) var(--ease-out),color var(--t-base) var(--ease-out)}
+.tabs button span{max-width:100%;text-align:center;line-height:1.15;overflow-wrap:anywhere}
+@media (max-width:400px){.tabs button{font-size:.74rem}}
+.tabs button svg{width:20px;height:20px;flex:0 0 auto}
+.tabs button.on{background:var(--card);color:var(--primary);box-shadow:var(--shadow)}
+@media (min-width:640px){.tabs button{flex-direction:row;gap:8px;min-height:46px;font-size:.92rem}}
+
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--note);border:1px solid var(--line);color:var(--mut);padding:10px 12px;border-radius:12px;font-size:.84rem;margin-bottom:14px}
+.note svg{flex:0 0 18px;height:18px;color:var(--acc);margin-top:1px}
+.note b{color:var(--text);font-weight:600}
+
 section{display:none}
-section.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
-h2{margin:0 0 4px;font-size:19px}
-h3{margin:0 0 8px;font-size:15px}
-p.hint{margin:0 0 12px;color:var(--mut)}
-textarea,input,select{width:100%;background:#0d1630;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font:inherit}
-textarea{min-height:100px;resize:vertical}
-label{display:block;font-size:12.5px;color:var(--mut);margin:10px 0 4px}
-.btn{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#06222a;border:0;padding:11px 16px;border-radius:11px;font-weight:700;cursor:pointer;margin-top:10px}
-.btn.sec{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+section.on{display:block;animation:enter var(--t-enter) var(--ease-out) both}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
+p.hint,.hint{margin:0 0 12px;color:var(--mut);font-size:.95rem}
+
+/* Поля */
+textarea,input,select{width:100%;background:var(--field);color:var(--text);border:1px solid var(--line2);border-radius:12px;padding:11px 13px;font:inherit;font-size:1rem;min-height:44px;transition:border-color var(--t-base) var(--ease-out),box-shadow var(--t-base) var(--ease-out)}
+textarea{min-height:110px;resize:vertical}
+textarea:focus,input:focus,select:focus{outline:none;border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 22%,transparent)}
+::placeholder{color:color-mix(in srgb,var(--mut) 80%,transparent)}
+label{display:block;font-size:.84rem;font-weight:600;color:var(--mut);margin:12px 0 5px}
+
+/* Кнопки: нажатие = короткое сжатие (частое действие, без «шоу») */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;background:var(--primary);color:var(--on-primary);border:1px solid transparent;padding:11px 18px;border-radius:12px;font:650 1rem var(--font-b);cursor:pointer;margin-top:12px;transition:background-color var(--t-base) var(--ease-out),transform var(--t-fast) var(--ease-press),box-shadow var(--t-base) var(--ease-out)}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn.sec{background:var(--card);color:var(--text);border-color:var(--line2)}
 .btn:disabled{opacity:.5;cursor:default}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chip{background:var(--card2);border:1px solid var(--line);color:var(--mut);padding:6px 10px;border-radius:999px;font-size:12.5px;cursor:pointer}
-.meter{height:12px;border-radius:99px;background:#0d1630;overflow:hidden;margin:8px 0}
-.meter i{display:block;height:100%;width:0;transition:width .5s,background .3s}
-.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-weight:700;font-size:13px}
-ul.flags{margin:8px 0 0;padding-left:18px}
-ul.flags li{margin:3px 0}
-.ai{white-space:pre-wrap;background:#0d1630;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;display:none}
-.ai.show{display:block}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (hover:hover){
+  .btn:hover:not(:disabled){background:var(--primary-h)}
+  .btn.sec:hover:not(:disabled){background:var(--card2)}
+  .chip:hover{border-color:var(--primary);color:var(--text)}
+  .tabs button:not(.on):hover,.lang button:not(.on):hover{color:var(--text)}
+}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:var(--card);border:1px solid var(--line2);color:var(--mut);padding:8px 12px;min-height:36px;border-radius:999px;font:500 .85rem var(--font-b);cursor:pointer;text-align:left;transition:border-color var(--t-base) var(--ease-out),color var(--t-base) var(--ease-out),transform var(--t-fast) var(--ease-press)}
+.chip:active{transform:scale(.97)}
+@media (max-width:560px){
+  .chips{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-18px;padding:2px 18px 6px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;max-width:78%;scroll-snap-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+
+/* Результат Scam Radar */
+.result{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.result.reveal{animation:enter var(--t-enter) var(--ease-out) both}
+.result-top{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.result-top b{font-family:var(--font-h);font-size:1.4rem;font-variant-numeric:tabular-nums}
+.meter{height:10px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden;margin:10px 0}
+.meter i{display:block;height:100%;width:100%;transform-origin:left center;transform:scaleX(0);border-radius:99px;transition:transform 500ms var(--ease-out),background-color var(--t-base)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;font-weight:700;font-size:.85rem}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.badge.high{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.badge.mid{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.badge.low{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+ul.flags{margin:8px 0 0;padding-left:20px}
+ul.flags li{margin:4px 0}
+.ai{white-space:pre-wrap;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;display:none}
+.ai.show{display:block;animation:enter var(--t-enter) var(--ease-out) both}
+
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row>div{min-width:0}
 @media(max-width:560px){.row{grid-template-columns:1fr}}
-.mapbox{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0d1630}
+
+/* Safe Campus */
+.mapbox{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card2)}
 svg.map{display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
-.rep{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.rep{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .rep:first-child{border-top:0}
 .dot{flex:0 0 10px;height:10px;border-radius:50%;margin-top:7px}
-.rep b{font-size:13px}
-.rep span{display:block;color:var(--mut);font-size:13px}
-.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}
-.bar em{flex:0 0 130px;font-style:normal;color:var(--mut)}
-.bar div{flex:1;background:#0d1630;border-radius:6px;height:14px;overflow:hidden}
+.rep b{font-size:.9rem}
+.rep span{display:block;color:var(--mut);font-size:.9rem}
+.bar{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:.9rem}
+.bar em{flex:0 0 140px;font-style:normal;color:var(--mut)}
+.bar div{flex:1;background:var(--card2);border-radius:6px;height:14px;overflow:hidden}
 .bar div i{display:block;height:100%;border-radius:6px}
-.sw{display:flex;align-items:center;gap:8px;margin:0 0 10px}
-.sw input{width:auto}
-ol.steps{margin:6px 0 0;padding-left:20px}
-ol.steps li{margin:4px 0}
+.bar b{font-variant-numeric:tabular-nums;min-width:1.5em;text-align:right}
+@media(max-width:420px){.bar em{flex-basis:110px}}
+.sw{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:.95rem;color:var(--text);cursor:pointer}
+.sw input{width:20px;height:20px;min-height:0;accent-color:var(--primary)}
+ol.steps{margin:6px 0 0;padding-left:22px}
+ol.steps li{margin:6px 0}
 .hidden{display:none!important}
+
 /* Пилот-тест */
-.pmeta{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
-.pbar{height:6px;border-radius:9px;background:#0d1630;overflow:hidden;margin:8px 0 12px}
-.pbar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
-.pfrom{font-size:12.5px;color:var(--mut);font-weight:600}
-.pbubble{background:var(--card2);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:12px 14px;margin:6px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.pmeta{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mut);font-variant-numeric:tabular-nums}
+.pbar{height:6px;border-radius:9px;background:var(--card2);overflow:hidden;margin:8px 0 14px}
+.pbar i{display:block;height:100%;background:var(--primary);width:0;transition:width var(--t-enter) var(--ease-out)}
+.pfrom{font-size:.82rem;color:var(--mut);font-weight:600}
+.pbubble{background:var(--card2);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:13px 15px;margin:6px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.pbubble.swap{animation:bubble var(--t-base) var(--ease-out) both}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pgrid .btn,.pscale .btn{margin-top:0}
-.btn.pscam{background:transparent;color:var(--bad);border:1px solid var(--bad)}
-.btn.psafe{background:transparent;color:var(--ok);border:1px solid var(--ok)}
+.btn.pscam{background:transparent;color:var(--bad);border-color:var(--bad)}
+.btn.psafe{background:transparent;color:var(--ok);border-color:var(--ok)}
+@media (hover:hover){
+  .btn.pscam:hover{background:color-mix(in srgb,var(--bad) 10%,transparent)}
+  .btn.psafe:hover{background:color-mix(in srgb,var(--ok) 10%,transparent)}
+}
 .pscale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0}
-.pscale .btn.on,.pgrid .btn.on{background:var(--acc);color:#06222a;border-color:var(--acc)}
-ul.psigns{margin:6px 0 8px;padding-left:20px}
-ul.psigns li{margin:6px 0}
-.pscore{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
-.pscore div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.pscore b{display:block;font-size:26px}
-.pitem{border-top:1px solid var(--line);padding:9px 0;font-size:13.5px}
+.pscale .btn.on,.pgrid .btn.on{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+ul.psigns{margin:6px 0 10px;padding-left:22px}
+ul.psigns li{margin:7px 0}
+.pscore{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.pscore div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card2)}
+.pscore b{display:block;font-family:var(--font-h);font-size:1.8rem;font-variant-numeric:tabular-nums}
+.pitem{border-top:1px solid var(--line);padding:10px 0;font-size:.92rem}
 .pitem span{display:block}
-.pok{color:var(--ok);font-weight:700;font-size:12.5px}
-.pbad{color:var(--bad);font-weight:700;font-size:12.5px}
-.pcode{font-family:ui-monospace,Consolas,monospace;background:var(--card2);padding:8px 12px;border-radius:10px;display:inline-block;margin-top:8px}
-table.pstat{border-collapse:collapse;width:100%;font-size:13.5px}
-table.pstat td{border-bottom:1px solid var(--line);padding:6px 4px}
+.pok{color:var(--ok);font-weight:700;font-size:.82rem}
+.pbad{color:var(--bad);font-weight:700;font-size:.82rem}
+.pcode{font-family:ui-monospace,Consolas,monospace;background:var(--acc-soft);color:var(--text);padding:8px 12px;border-radius:10px;display:inline-block;margin-top:8px}
+table.pstat{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+table.pstat td{border-bottom:1px solid var(--line);padding:8px 4px}
+
+/* Появление: прозрачность + небольшой сдвиг + лёгкое размытие (вход), без циклов */
+@keyframes enter{from{opacity:0;transform:translateY(8px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@keyframes bubble{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}
+  .btn:active,.chip:active{transform:none!important}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><div class="logo">OS</div><div><h1>ORTAQ Shield</h1><small data-i18n="tag"></small></div></div>
-    <button class="btn sec hidden" id="installBtn" data-i18n="install" style="margin:0;padding:6px 12px"></button>
-    <div class="lang" id="lang"><button data-l="ru">RU</button><button data-l="kk">KZ</button><button data-l="en">EN</button></div>
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z" stroke="#ffffff"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke="#e0b04a"/></svg></div>
+      <div><h1>ORTAQ Shield</h1><small data-i18n="tag"></small></div>
+    </div>
+    <div class="hdr-right">
+      <button class="btn sec hidden" id="installBtn" data-i18n="install" style="margin:0;min-height:40px;padding:6px 14px"></button>
+      <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="ru">RU</button><button data-l="kk">KZ</button><button data-l="en">EN</button></div>
+    </div>
   </header>
 
-  <div class="tabs" id="tabs">
-    <button data-t="radar" data-i18n="tabRadar"></button>
-    <button data-t="law" data-i18n="tabLaw"></button>
-    <button data-t="campus" data-i18n="tabCampus"></button>
-    <button data-t="pilot" data-i18n="tabPilot"></button>
-  </div>
+  <nav class="tabs" id="tabs">
+    <button data-t="radar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span data-i18n="tabRadar"></span></button>
+    <button data-t="law"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M7 21h10"/><path d="M5 7h14"/><path d="m5 7-3 7a4 4 0 0 0 6 0z"/><path d="m19 7-3 7a4 4 0 0 0 6 0z"/></svg><span data-i18n="tabLaw"></span></button>
+    <button data-t="campus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="tabCampus"></span></button>
+    <button data-t="pilot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 12 2 2 4-4"/><path d="M9 7h6"/></svg><span data-i18n="tabPilot"></span></button>
+  </nav>
 
-  <div class="note"><span data-i18n="proto"></span> <b id="aiStatus"></b></div>
+  <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><div><span data-i18n="proto"></span> <b id="aiStatus"></b></div></div>
 
   <!-- RADAR -->
   <section id="s-radar">
@@ -118,8 +226,8 @@ table.pstat td{border-bottom:1px solid var(--line);padding:6px 4px}
       <textarea id="scamText" data-i18n-ph="radarPh"></textarea>
       <div class="chips" id="exChips"></div>
       <button class="btn" id="checkBtn" data-i18n="check"></button>
-      <div id="radarOut" class="hidden" style="margin-top:14px">
-        <div style="display:flex;align-items:center;gap:10px;justify-content:space-between"><span class="badge" id="riskBadge"></span><b id="riskScore"></b></div>
+      <div id="radarOut" class="result hidden">
+        <div class="result-top"><span class="badge" id="riskBadge"></span><b id="riskScore"></b></div>
         <div class="meter"><i id="riskBar"></i></div>
         <div id="riskAdvice" style="margin-bottom:6px"></div>
         <h3 id="flagsTitle" style="margin-top:10px"></h3>
@@ -426,10 +534,10 @@ function scan(text){
 function renderScan(s){
   const lvl = s.score >= 55 ? "High" : s.score >= 25 ? "Mid" : "Low";
   const col = {High:"var(--bad)", Mid:"var(--warn)", Low:"var(--ok)"}[lvl];
-  $("radarOut").classList.remove("hidden");
-  const b = $("riskBadge"); b.textContent = t("risk" + lvl); b.style.background = col; b.style.color = "#111";
+  const out = $("radarOut"); out.classList.remove("hidden");
+  const b = $("riskBadge"); b.textContent = t("risk" + lvl); b.className = "badge " + lvl.toLowerCase();
   $("riskScore").textContent = s.score + " / 100";
-  const bar = $("riskBar"); bar.style.width = Math.max(4, s.score) + "%"; bar.style.background = col;
+  const bar = $("riskBar"); bar.style.transform = "scaleX(" + Math.max(4, s.score) / 100 + ")"; bar.style.background = col;
   $("riskAdvice").textContent = t("adv" + lvl);
   $("flagsTitle").textContent = t("flags");
   const ul = $("flagList"); ul.replaceChildren();
@@ -439,6 +547,7 @@ function renderScan(s){
 $("checkBtn").onclick = () => {
   const v = $("scamText").value.trim(); if (!v) return;
   lastScan = scan(v); renderScan(lastScan); $("deepOut").classList.remove("show");
+  const out = $("radarOut"); out.classList.remove("reveal"); void out.offsetWidth; out.classList.add("reveal");
 };
 
 /* ---------- AI helper ----------
@@ -688,6 +797,7 @@ function pRender(){
   $("pNum").textContent = (pst.i + 1) + " / " + pst.list.length;
   $("pBar").style.width = (pst.i / pst.list.length * 100) + "%";
   $("pFrom").textContent = q.from; $("pText").textContent = q.text;
+  const bb = $("pText"); bb.classList.remove("swap"); void bb.offsetWidth; bb.classList.add("swap");
 }
 function pAnswer(v){
   pst.answers[pst.list[pst.i].id] = v; pst.i++;
