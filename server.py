@@ -29,7 +29,10 @@ STATIC = {"/": ("index.html", "text/html; charset=utf-8"),
           "/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json"),
           "/sw.js": ("sw.js", "text/javascript; charset=utf-8"),
           "/icon-192.png": ("icon-192.png", "image/png"),
-          "/icon-512.png": ("icon-512.png", "image/png")}
+          "/icon-512.png": ("icon-512.png", "image/png"),
+          "/icon-maskable.png": ("icon-maskable.png", "image/png"),
+          "/apple-touch-icon.png": ("apple-touch-icon.png", "image/png"),
+          "/apple-touch-icon-precomposed.png": ("apple-touch-icon.png", "image/png")}
 # pilot.html написан как фрагмент для артефакта Claude, поэтому сервер добавляет заголовок документа
 PAGE_HEAD = (b'<!doctype html><html lang="ru"><head><meta charset="utf-8">'
              b'<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
