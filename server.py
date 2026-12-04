@@ -281,8 +281,13 @@ class Handler(BaseHTTPRequestHandler):
             rows = pilot_rows()
             if len(rows) < MIN_GROUP:
                 return self._send(200, {"n": len(rows), "hidden": True})
-            s = stats(rows, full=False)
-            return self._send(200, {k: s[k] for k in ("n", "before_avg", "after_avg", "improved_pct")})
+            s = stats(rows, full=True)
+            out = {k: s[k] for k in ("n", "before_avg", "after_avg", "improved_pct", "useful_avg")}
+            # Распределение баллов 0–8 и динамика по дням (только суммы, без вуза, группы и курса).
+            out["dist_before"] = [sum(1 for r in rows if r["before"] == i) for i in range(9)]
+            out["dist_after"] = [sum(1 for r in rows if r["after"] == i) for i in range(9)]
+            out["days"] = s["days"]
+            return self._send(200, out)
         if path in ("/api/pilot/stats", "/api/admin/stats"):
             if not self._admin():
                 return
